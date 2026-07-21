@@ -3,31 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOPEK</title>
-<meta name="description" content="Be the change you want to see in the world.">
+<title>FOPEK — Trust. Inspiration. Partnership.</title>
+<meta name="description" content="FOPEK — your sourcing partner in China. Trust. Inspiration. Partnership.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
   body {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fafaf9;
+    color: #1f2421;
+    padding: 2rem;
+  }
+  a { color: #1f2421; } a:hover { color: #3e9968; }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #fafaf8;
-    color: #1a1a1a;
-    font-family: Georgia, "Times New Roman", serif;
-    padding: 2rem;
+    gap: 2.75rem;
+    text-align: center;
+  }
+  .logo {
+    font-family: Manrope, Arial, sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #1f2421;
+    user-select: none;
+  }
+  .logo .k { position: relative; }
+  .logo .leaf {
+    position: absolute;
+    right: -5px;
+    top: 12px;
+    width: 10px;
+    height: 10px;
+    background: #3e9968;
+    border-radius: 100% 0 100% 0;
+    display: block;
   }
   h1 {
     max-width: 20ch;
-    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
     font-weight: 400;
-    font-size: clamp(1.75rem, 5vw, 3.25rem);
+    font-size: clamp(1.5rem, 4.5vw, 2.75rem);
     line-height: 1.4;
     letter-spacing: 0.01em;
+    color: #1a1a1a;
   }
+  .slogan {
+    font-family: Manrope, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    color: #3e9968;
+  }
+  footer {
+    font-family: Manrope, Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.72rem;
+    color: #8a8f96;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    padding-top: 2rem;
+  }
+  footer a { color: #8a8f96; text-decoration: none; }
+  footer a:hover { color: #3e9968; }
 </style>
 </head>
 <body>
-  <h1>Be the change you want to see in the world.</h1>
+  <main>
+    <div class="logo">fope<span class="k">k<span class="leaf"></span></span></div>
+    <h1>Be the change you want to see in the world.</h1>
+    <div class="slogan">TRUST&nbsp;.&nbsp;INSPIRATION&nbsp;.&nbsp;PARTNERSHIP</div>
+  </main>
+  <footer>
+    <a href="mailto:bobby.chang@fopek.com">bobby.chang@fopek.com</a>
+    <span>Shanghai, China</span>
+    <span>&copy; 2026 FOPEK</span>
+  </footer>
 </body>
 </html>
