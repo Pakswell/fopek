@@ -1,139 +1,631 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOPEK — Trust. Inspiration. Partnership.</title>
-<meta name="description" content="FOPEK — your sourcing partner in China. Trust. Inspiration. Partnership.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background:
-      radial-gradient(120% 80% at 50% 22%, #ffffff 0%, #f7f6f2 55%, #f2f1ea 100%);
-    color: #1f2421;
-    padding: 2rem;
-    overflow: hidden;
-  }
-  /* faint brand leaf motif, bottom-right */
-  .leaf-motif {
-    position: fixed;
-    right: -6vw;
-    bottom: -8vw;
-    width: 42vw;
-    max-width: 640px;
-    opacity: 0.05;
-    transform: rotate(-8deg);
-    pointer-events: none;
-    z-index: 0;
-  }
-  .brand {
-    position: fixed;
-    top: 2rem;
-    left: 2.5rem;
-    z-index: 2;
-  }
-  .brand img { height: 46px; width: auto; display: block; }
-  main {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1.5rem;
-    text-align: center;
-  }
-  h1 {
-    max-width: 22ch;
-    font-family: Georgia, "Times New Roman", serif;
-    font-weight: 400;
-    font-size: clamp(1.5rem, 4.5vw, 2.75rem);
-    line-height: 1.35;
-    letter-spacing: 0.01em;
-    color: #1a1a1a;
-  }
-  .notice {
-    margin-top: 5.5rem;
-    font-family: Manrope, Arial, sans-serif;
-    font-weight: 500;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    color: #a7aca3;
-  }
-  .slogan {
-    margin-top: 1rem;
-    font-family: Manrope, Arial, sans-serif;
-    font-weight: 700;
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    color: #3e9968;
-  }
-  footer {
-    position: relative;
-    z-index: 1;
-    font-family: Manrope, Arial, sans-serif;
-    font-weight: 600;
-    font-size: 0.72rem;
-    color: #9a9f96;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem 0.9rem;
-    padding-top: 2rem;
-  }
-  footer .dot { color: #cfd0c8; }
-  footer a { color: #9a9f96; text-decoration: none; }
-  footer a:hover { color: #3e9968; }
-  .fsc-mark {
-    position: fixed;
-    right: 2.5rem;
-    bottom: 1.5rem;
-    z-index: 2;
-    display: block;
-    width: 96px;
-    height: auto;
-    filter: drop-shadow(0 4px 12px rgba(31, 36, 33, 0.10));
-  }
-  @media (max-width: 640px), (max-height: 620px) {
-    .fsc-mark {
-      top: 1.25rem;
-      right: 1rem;
-      bottom: auto;
-      width: 52px;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOPEK — Market fluency. Export-ready.</title>
+  <meta name="description" content="FOPEK packaging supply chain. Pallet collar production and new and used EPAL pallet supply. Based in Shanghai, operating since 2018.">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <style>
+@font-face { font-family: Figtree; font-weight: 500 700; font-style: normal; font-display: swap; src: url('assets/figtree-latin.woff2') format('woff2'); }
+@font-face { font-family: Manrope; font-weight: 400 700; font-style: normal; font-display: swap; src: url('assets/manrope-latin.woff2') format('woff2'); }
+@keyframes fopek-paper-open { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    :root {
+      --paper: #faf8f3;
+      --ink: #202320;
+      --secondary: #474a48;
+      --muted: #60635f;
+      --deep: #215c42;
+      --hairline: #d5d3c9;
+      --plate: #f2f1eb;
+      --field: #fdfcf8;
+      --brass: #895f2f;
+      --display: Figtree, Manrope, system-ui, sans-serif;
+      --ui: Manrope, system-ui, sans-serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
     }
-  }
-</style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      background: var(--paper);
+      font: 500 1rem/1.55 var(--ui);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--deep); outline-offset: 4px; }
+    .shell {
+      width: min(82.5rem, calc(100% - clamp(2rem, 8vw, 9rem)));
+      margin-inline: auto;
+      padding-block: clamp(1.25rem, 4vh, 2.5rem) 1rem;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo { display: block; width: auto; height: clamp(2rem, 5vh, 2.75rem); }
+    .topbar p, .eyebrow {
+      color: var(--muted);
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .115em;
+    }
+    .topbar p { text-align: right; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr);
+      align-items: center;
+      gap: clamp(1.25rem, 4vw, 4.5rem);
+      padding-block: clamp(1rem, 4vh, 3.5rem);
+      min-height: 0;
+    }
+    .intro { min-width: 0; }
+    .material-study { max-width: 23rem; margin: clamp(.85rem, 2.2vh, 1.45rem) 0 0; }
+    .material-study img { display: block; width: 100%; height: clamp(5.25rem, 15vh, 9rem); object-fit: cover; object-position: 42% 69%; }
+    .material-study + .products { margin-top: clamp(.85rem, 2.2vh, 1.4rem); }
+    .stock-study { display: block; width: 100%; height: auto; aspect-ratio: 1.75; object-fit: cover; object-position: 50% 55%; margin: 0 0 1rem; }
+    #used .stock-study { object-position: 50% 47%; }
+    /* photo-viewer:start */
+    .photo-entry { display: block; width: 100%; padding: 0; border: 0; text-align: left; background: transparent; margin-bottom: .9rem; cursor: zoom-in; }
+    .photo-entry .stock-study { margin: 0; }
+    .photo-meta { display: flex; justify-content: space-between; align-items: center; gap: .4rem; padding-top: .35rem; color: var(--secondary); font-size: .8rem; }
+    .photo-meta .view-photo { margin-left: auto; color: var(--deep); text-decoration: underline; text-underline-offset: .2em; }
+    .photo-viewer { width: min(94%, 86rem); max-width: none; max-height: 94dvh; padding: clamp(.55rem, 1.2vw, 1.2rem); border-radius: .8rem; overflow: auto; }
+    .photo-viewer::backdrop { background: #18241fbb; }
+    .viewer-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .8rem; margin: 0 0 .35rem; }
+    .viewer-bar h2 { flex: 1 1 8rem; font-size: 1.05rem; line-height: 1.25; }
+    .viewer-bar button { min-height: 44px; border: 0; padding: .25rem .45rem; background: transparent; color: var(--deep); font-weight: 600; font-size: .88rem; }
+    .viewer-frame { overflow: auto; max-height: min(76dvh, 900px); background: #e8ebe4; overscroll-behavior: contain; }
+    .viewer-frame img { display: block; height: auto; width: auto; max-width: 100%; max-height: min(76dvh, 900px); margin: auto; }
+    .viewer-frame.is-zoomed img { max-width: none; max-height: none; width: var(--pixel-width); }
+    /* photo-viewer:end */
+    @media (max-width: 900px) {
+      .material-study { max-width: 23rem; margin-top: 1.1rem; }
+      .material-study img { height: auto; aspect-ratio: 3 / 1; }
+    }
+    @media (min-width: 901px) and (max-height: 630px) {
+      .material-study { margin-top: .55rem; }
+      .material-study img { height: 3.75rem; }
+      .material-study + .products { margin-top: .55rem; }
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 2.7vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.13;
+      letter-spacing: -.042em;
+    }
+    h1 span { color: var(--secondary); font-weight: 500; }
+    .intro > .eyebrow { margin-bottom: .85rem; color: var(--secondary); }
+    .products { margin-top: clamp(1.3rem, 4vh, 2.65rem); max-width: 23rem; }
+    .products h2 { margin-bottom: .55rem; }
+    .products ul { list-style: none; padding: 0; margin: 0; }
+    .products li { border-bottom: 1px solid var(--hairline); }
+    .products li:first-child { border-top: 1px solid var(--hairline); }
+    .product {
+      width: 100%;
+      min-height: clamp(2.75rem, 6.3vh, 3.55rem);
+      padding: .5rem .35rem .5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      font: 600 clamp(1.05rem, 1.48vw, 1.3rem)/1.25 var(--display);
+      transition: color .2s, padding .3s var(--ease);
+    }
+    .product:hover { color: var(--deep); padding-inline: .4rem .5rem; }
+    .plus { position: relative; display: block; width: .8rem; height: .8rem; color: var(--deep); }
+    .plus::before, .plus::after {
+      content: ""; position: absolute; top: 50%; left: 0; width: 100%;
+      height: 1px; background: currentColor;
+    }
+    .plus::after { rotate: 90deg; }
+    .email {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: .95rem;
+      color: var(--deep);
+      font-size: .95rem;
+      font-weight: 700;
+      text-underline-offset: .3em;
+      text-decoration-thickness: 1px;
+    }
+    .network {
+      align-self: stretch;
+      min-width: 0;
+      min-height: 0;
+      width: min(100%, 43rem);
+      justify-self: center;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: clamp(.85rem, 1.65vw, 1.45rem);
+      border: 1px solid var(--hairline);
+      border-radius: .8rem;
+      background: radial-gradient(ellipse at 18% 8%, #fbfbf5 0%, transparent 62%), linear-gradient(142deg, #f6f6ee, #edf0e6);
+    }
+    .network__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .25rem .75rem;
+    }
+    .network__header h2 { font: 600 1.08rem/1.25 var(--display); letter-spacing: -.01em; }
+    .network__header p { color: var(--muted); font-size: .8rem; }
+    .network-map { min-width: 0; min-height: 0; margin: clamp(.8rem, 2.2vh, 1.6rem) 0; display: grid; grid-template-rows: minmax(0, 1fr); }
+    .map-well { display: grid; place-items: center; min-height: 0; min-width: 0; container-type: size; }
+    .map-frame { width: min(100cqw, calc(100cqh * 2025 / 1562)); aspect-ratio: 2025 / 1562; position: relative; isolation: isolate; }
+    .map-frame > img, .geo-leaders, .map-points { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    .map-frame > img { filter: drop-shadow(0 1px 0 #a5b6a3) drop-shadow(0 2px 1px #30453420) drop-shadow(0 7px 7px #3545350b); }
+    .map-points, .geo-leaders { pointer-events: none; }
+    .geo-leaders line { stroke: #395b4c; stroke-width: 1; opacity: .7; }
+    .geo-leaders line.personal { stroke: var(--brass); }
+    .geo-leaders circle { fill: #28503e; }
+    .geo-leaders circle.personal { fill: var(--brass); }
+    .geo-leaders .geo-hit { cursor: pointer; fill: transparent; pointer-events: all; }
+    .map-point { --point: #28543f; pointer-events: auto; position: absolute; display: grid; place-items: center; background: transparent; border: none; width: 26px; height: 26px; padding: 0; translate: -50% -50%; border-radius: 50%; z-index: 1; }
+    .map-point::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--point, #28543f); border: 1.5px solid #fff; box-shadow: 0 0 0 1px var(--point, #28543f); }
+    .map-point[data-kind="wh"]::before { background: #fff; border: 2px solid #41624f; box-shadow: 0 0 0 1px white; }
+    .map-point[data-kind="prod"]::before { border-radius: 2px; }
+    .map-point[data-kind="partner"]::before { background: #fff; border: 1.5px dashed #28543f; box-shadow: none; }
+    .map-point[data-kind="personal"] { --point: var(--brass); }
+    .map-point[data-kind="personal"]::before { background: #fffcf4; border: 1.8px solid var(--brass); box-shadow: none; rotate: 45deg; border-radius: 1px; }
+    .map-point.is-current::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--point); border-radius: 50%; background: transparent; opacity: .65; }
+    .map-point:hover::before { scale: 1.16; }
+    .map-point:focus-visible { z-index: 3; outline: 2px solid var(--point); outline-offset: -1px; }
+    .point-note { position: absolute; z-index: 4; pointer-events: none; width: max-content; max-width: min(12.5rem, 70%); padding: .44rem .65rem .48rem; border: 1px solid #c8d1c4; border-radius: .4rem; background: #fcfbf6; color: var(--ink); box-shadow: 0 3px 10px #24382d0e; }
+    .point-note[hidden] { display: none; }
+    .point-note strong { display: block; font: 650 .9rem/1.27 var(--display); color: var(--deep); }
+    .point-note small { display: block; margin-top: .12rem; font: 500 .78rem/1.3 var(--ui); color: var(--secondary); }
+    .point-note[data-kind="personal"] strong { color: var(--brass); }
+    .network__controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem .1rem 0; border-top: 1px solid #cdd3c6; }
+    @media (min-width: 901px) {
+      .network { grid-template-rows: auto minmax(0, 1fr); }
+      .network__controls { display: none; }
+    }
+    .location-detail { position: relative; padding-left: 1.05rem; min-width: 0; }
+    .location-detail::before { content: ""; position: absolute; left: 0; top: 1.03rem; width: .45rem; height: .45rem; border-radius: 50%; background: var(--deep); }
+    .location-detail[data-kind="wh"]::before { background: transparent; border: 1.5px solid var(--deep); }
+    .location-detail[data-kind="prod"]::before { border-radius: 1px; }
+    .location-detail[data-kind="partner"]::before { background: transparent; border: 1px dashed var(--deep); }
+    .location-detail[data-kind="personal"]::before { rotate: 45deg; border-radius: 1px; border: 1.5px solid var(--brass); background: #fbf3df; }
+    .city-select { position: relative; display: inline-block; max-width: 100%; }
+    .city-select:after { content: ""; position: absolute; right: .4rem; top: 43%; width: .37rem; height: .37rem; rotate: 45deg; border: solid var(--deep); border-width: 0 1.5px 1.5px 0; pointer-events: none; }
+    #city { display: block; appearance: none; cursor: pointer; width: 100%; min-height: 2.5rem; padding: .15rem 1.5rem .15rem .05rem; border: 0; border-radius: 3px; background: transparent; font: 630 1.08rem/1.25 var(--display); color: var(--ink); }
+    .city-select { width: max-content; }
+    @supports (field-sizing: content) { #city { field-sizing: content; width: auto; } }
+    #city:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+    .site-detail__role { color: var(--secondary); font: 500 .84rem/1.4 var(--ui); min-height: 1.4em; }
+    .map-info { padding: .6rem 0 .6rem .4rem; background: none; border: 0; color: var(--muted); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: .22em; white-space: nowrap; font: 500 .77rem/1.4 var(--ui); }
+    .map-info:hover { color: var(--deep); text-decoration-color: currentColor; }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 1rem;
+      border-top: 1px solid var(--hairline);
+      color: var(--secondary);
+      font-size: .8rem;
+    }
+    .footer address { margin-block: .4rem; font-style: normal; }
+    .footer address strong { display: block; color: var(--ink); font-weight: 600; font-size: .92rem; line-height: 1.45; margin-bottom: .12rem; }
+    .footer__utilities { display: flex; gap: 1rem; align-items: center; }
+    .footer__link {
+      padding: .55rem 0;
+      min-height: 2.75rem;
+      background: transparent;
+      border: 0;
+      color: var(--deep);
+      text-decoration: underline;
+      text-underline-offset: .24em;
+      font-weight: 700;
+    }
+    dialog {
+      width: min(31rem, calc(100% - 2rem));
+      max-height: calc(100% - 2rem);
+      overflow: auto;
+      padding: clamp(1.3rem, 5vw, 2.25rem);
+      color: var(--ink);
+      background: var(--field);
+      border: 1px solid var(--hairline);
+      border-radius: 1.3rem;
+      box-shadow: 0 22px 70px #1f282232;
+    }
+    dialog::backdrop { background: #1f28224d; backdrop-filter: blur(5px); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: start; gap: .75rem; margin-bottom: .8rem; }
+    dialog h2 { align-self: center; font: 600 1.8rem/1.12 var(--display); letter-spacing: -.035em; }
+    dialog p { color: var(--secondary); }
+    .close {
+      background: transparent; border: 1px solid var(--hairline); border-radius: 50%;
+      width: 2.75rem; height: 2.75rem; flex: none; font-size: 1.3rem; line-height: 1;
+    }
+    .close:hover { background: var(--plate); }
+    h1 { color: var(--ink); }
+    h1 span { color: var(--secondary); }
+    dialog p { line-height: 1.65; font-weight: 450; }
+    @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: fopek-paper-open .2s ease-out; } }
+    .document-list { margin: 1.1rem 0 0; padding: 0; list-style: none; }
+    .document-list li { padding-block: .6rem; border-top: 1px solid var(--hairline); }
+    .document-list small { margin-left: .4rem; font-size: .8rem; color: var(--secondary); }
+
+    @media (min-width: 901px) and (min-height: 530px) {
+      .shell { height: 100vh; height: 100dvh; }
+      h1 { white-space: nowrap; }
+    }
+    @media (min-width: 901px) and (max-height: 529px) { .map-well { aspect-ratio: 2025 / 1562; } }
+    @media (max-width: 900px) {
+      .shell { max-width: 42rem; }
+      main { grid-template-columns: 1fr; gap: 1.6rem; padding-block: clamp(2rem, 8vw, 3.75rem) 1.4rem; }
+      h1 { font-size: clamp(1.66rem, 4.6vw, 2.5rem); max-width: 100%; text-wrap: balance; }
+      .products { max-width: none; margin-top: 1.35rem; }
+      .email { margin-top: .65rem; }
+      .network { padding: .8rem; }
+      .map-well { aspect-ratio: 2025 / 1562; }
+      .site-detail__role { font-size: .78rem; }
+      select { font-size: 1rem; }
+      .footer { padding-bottom: .45rem; }
+    }
+    @media (max-width: 360px) {
+      .logo { height: 1.8rem; }
+      .topbar p { font-size: .69rem; }
+      .network__controls { gap: .4rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    /* FOPEK wide composition: start */
+    @media (min-width: 80rem) {
+      .shell {
+        --outer-gutter: clamp(3.25rem, calc(8.5vw - 4rem), 8rem);
+        width: calc(100% - var(--outer-gutter) - var(--outer-gutter));
+      }
+      main { grid-template-columns: minmax(0, .425fr) minmax(0, .575fr); gap: clamp(3rem, 4.7vw, 8rem); }
+      .network { justify-self: stretch; width: 100%; }
+      h1 { font-size: clamp(2.15rem, 2.75vw, 4.5rem); }
+      .material-study, .products { width: 100%; max-width: 52rem; }
+      .network__header h2 { font-size: clamp(1.12rem, 1.14vw, 1.55rem); }
+      .topbar p, .eyebrow { font-size: clamp(.75rem, .71vw, 1rem); }
+    }
+    @media (min-width: 80rem) and (min-height: 43rem) {
+      .material-study img { height: clamp(9rem, min(15vw, 23vh), 18rem); }
+      .product { min-height: clamp(3.55rem, 5.9vh, 4.75rem); font-size: clamp(1.2rem, 1.32vw, 1.65rem); }
+      .logo { height: clamp(2.75rem, 2.8vw, 3.75rem); }
+    }
+    /* FOPEK wide composition: end */
+  </style>
 </head>
 <body>
-  <svg class="leaf-motif" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M95 5 C40 5 5 40 5 95 C60 95 95 60 95 5 Z" fill="#3e9968"/>
-  </svg>
-  <div class="brand">
-    <img src="logo.png" alt="FOPEK">
+  <div class="shell">
+    <header class="topbar">
+      <img class="logo" src="assets/fopek-logo-trim.png" width="140" height="54" alt="FOPEK">
+      <p>Packaging supply chain · Since 2018</p>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="hero">
+        <p class="eyebrow">Wooden packaging from China</p>
+        <h1 id="hero">Market fluency. <span>Export-ready.</span></h1>
+        <div class="material-study">
+          <img src="assets/collar-detail.webp" width="1080" height="608" alt="Folded pallet collars, showing the wood grain and galvanized hinges.">
+        </div>
+
+        <section class="products" aria-labelledby="products">
+          <h2 id="products" class="eyebrow">Products</h2>
+          <ul>
+            <li><button type="button" class="product" data-dialog="collars" aria-haspopup="dialog">Pallet collar <span class="plus" aria-hidden="true"></span></button></li>
+            <li><button type="button" class="product" data-dialog="pallets" aria-haspopup="dialog">EPAL pallet <span class="plus" aria-hidden="true"></span></button></li>
+            <li><button type="button" class="product" data-dialog="used" aria-haspopup="dialog">Used EPAL pallet <span class="plus" aria-hidden="true"></span></button></li>
+          </ul>
+        </section>
+
+        <a class="email" href="mailto:bobby.chang@fopek.com">Email FOPEK</a>
+      </section>
+
+      <section class="network" aria-labelledby="network">
+        <header class="network__header">
+          <h2 id="network">China network</h2>
+          <p>9 business locations</p>
+        </header>
+        <figure class="network-map">
+          <div class="map-well">
+            <div class="map-frame" role="group" aria-label="Interactive China network. Select a point to see its city and role.">
+              <img src="assets/china-network-study.svg" width="2025" height="1562" alt="FOPEK’s network in China, with the South China Sea islands shown in an inset.">
+              <svg class="geo-leaders" aria-hidden="true" focusable="false"></svg>
+              <div class="map-points"></div>
+              <div class="point-note" aria-hidden="true" hidden><strong></strong><small></small></div>
+            </div>
+          </div>
+        </figure>
+        <div class="network__controls">
+          <div class="location-detail" id="site-detail" data-kind="hq">
+            <div class="city-select">
+              <select id="city" aria-label="Choose a location" aria-controls="city-role">
+                <optgroup label="Business locations">
+                  <option value="shanghai" data-name="Shanghai" data-role="China HQ" data-kind="hq">Shanghai</option>
+                  <option value="beijing" data-name="Beijing" data-role="Warehouse" data-kind="wh">Beijing</option>
+                  <option value="cangzhou" data-name="Hebei Cangzhou" data-role="Production partner · Warehouse" data-kind="partner">Hebei Cangzhou</option>
+                  <option value="qingdao" data-name="Shandong Qingdao" data-role="Warehouse" data-kind="wh">Shandong Qingdao</option>
+                  <option value="suzhou" data-name="Jiangsu Suzhou" data-role="Pallet collar production" data-kind="prod">Jiangsu Suzhou</option>
+                  <option value="ningbo" data-name="Zhejiang Ningbo" data-role="Production" data-kind="prod">Zhejiang Ningbo</option>
+                  <option value="chongqing" data-name="Chongqing" data-role="Warehouse" data-kind="wh">Chongqing</option>
+                  <option value="foshan" data-name="Guangdong Foshan" data-role="Warehouse" data-kind="wh">Guangdong Foshan</option>
+                  <option value="taichung" data-name="Taiwan Taichung" data-role="Partner · EPAL pallet and collar supply" data-kind="partner">Taiwan Taichung</option>
+                </optgroup>
+                <optgroup label="Personal note">
+                  <option value="yantai" data-name="Yantai" data-role="Bobby’s hometown" data-kind="personal">Yantai, Shandong</option>
+                </optgroup>
+              </select>
+            </div>
+            <p class="site-detail__role" id="city-role" aria-live="polite" aria-atomic="true">China HQ</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <address><strong>FOPEK Supply Chain Management (Shanghai) Co., Ltd.</strong>Tower A Suite 1001 · No. 18 Lane Gushan N. Rd, Shanghai 200135</address>
+      <div class="footer__utilities">
+        <button class="footer__link" type="button" data-dialog="documentation" aria-haspopup="dialog">Standards &amp; documentation</button>
+        <span>© 2026 FOPEK</span>
+      </div>
+    </footer>
   </div>
-  <img class="fsc-mark" src="fsc-c231921.svg" alt="FSC licence code FSC-C231921" title="FSC licence code FSC-C231921">
-  <main>
-    <h1>Be the change you want<br>to see in the world.</h1>
-    <div class="slogan">TRUST&nbsp;·&nbsp;INSPIRATION&nbsp;·&nbsp;PARTNERSHIP</div>
-    <div class="notice">We are building something meaningful. Coming soon.</div>
-  </main>
-  <footer>
-    <a href="mailto:bobby.chang@fopek.com">bobby.chang@fopek.com</a>
-    <span class="dot">·</span>
-    <span>Shanghai, China</span>
-    <span class="dot">·</span>
-    <span>&copy; 2026 FOPEK</span>
-  </footer>
+
+  <dialog id="collars" aria-labelledby="collars-title">
+    <div class="dialog-head">
+      <h2 id="collars-title">Pallet collar</h2>
+      <form method="dialog"><button class="close" aria-label="Close product details">×</button></form>
+    </div>
+    <button type="button" class="photo-entry" data-full="assets/assembled-collars-full.avif" data-title="Pallet collar" aria-label="Enlarge pallet collar photo" aria-haspopup="dialog">
+      <img class="stock-study" src="assets/assembled-collars.webp" width="960" height="540" alt="Two assembled wooden pallet collars on a pallet, with galvanized hinges at the corners.">
+      <span class="photo-meta"><span class="view-photo">Enlarge photo</span></span>
+    </button>
+    <p>We invest in pallet collar production to keep quality consistent from batch to batch. For EU orders, we supply collars heat-treated to ISPM 15 and offer product documentation to help you assess compliance with applicable PPWR requirements.</p>
+  </dialog>
+
+  <dialog id="pallets" aria-labelledby="pallets-title">
+    <div class="dialog-head">
+      <h2 id="pallets-title">EPAL pallet</h2>
+      <form method="dialog"><button class="close" aria-label="Close product details">×</button></form>
+    </div>
+    <button type="button" class="photo-entry" data-full="assets/new-epal-full.avif" data-title="EPAL pallet" aria-label="Enlarge new EPAL pallet photo" aria-haspopup="dialog">
+      <img class="stock-study" src="assets/new-epal.webp" width="960" height="720" alt="Stacks of new wooden pallets with EPAL marks on the corner blocks.">
+      <span class="photo-meta"><span class="view-photo">Enlarge photo</span></span>
+    </button>
+    <p>We partner with EPAL-licensed manufacturers and manage each order from placement to delivery.</p>
+  </dialog>
+
+  <dialog id="used" aria-labelledby="used-title">
+    <div class="dialog-head">
+      <h2 id="used-title">Used EPAL pallet</h2>
+      <form method="dialog"><button class="close" aria-label="Close product details">×</button></form>
+    </div>
+    <button type="button" class="photo-entry" data-full="assets/used-epal-stock-full.avif" data-title="Used EPAL pallet · Grade A" aria-label="Enlarge Grade A used pallet photo" aria-haspopup="dialog">
+      <img class="stock-study" src="assets/used-epal-stock.webp" width="960" height="540" alt="Rows of Grade A used EPAL pallets in storage.">
+      <span class="photo-meta"><span>Shown: Grade A stock</span><span class="view-photo">Enlarge photo</span></span>
+    </button>
+    <p>We supply Grades A, B and C. Every warehouse and production site in our China network holds reserve stock.</p>
+  </dialog>
+
+  <dialog class="photo-viewer" aria-labelledby="viewer-heading">
+    <div class="viewer-bar">
+      <h2 id="viewer-heading">Product photo</h2>
+      <button type="button" data-zoom aria-pressed="false" disabled>Zoom in</button>
+      <button type="button" data-dismiss autofocus>Close</button>
+    </div>
+    <div class="viewer-frame"><img alt=""></div>
+  </dialog>
+
+  <dialog id="map-notes" aria-labelledby="map-notes-title">
+    <div class="dialog-head"><h2 id="map-notes-title">Map source</h2><form method="dialog"><button class="close" aria-label="Close map source">×</button></form></div>
+    <p>This local design study uses the geography of standard map GS(2016)1571. The review number belongs to the original sheet, not to this illustration or FOPEK’s locations.</p>
+    <a class="email" href="assets/china-base-1571.pdf" target="_blank" rel="noopener">View original map</a>
+  </dialog>
+
+  <dialog id="documentation" aria-labelledby="documentation-title">
+    <div class="dialog-head">
+      <h2 id="documentation-title">Standards &amp; documentation</h2>
+      <form method="dialog"><button class="close" aria-label="Close documentation">×</button></form>
+    </div>
+    <p>Ask which documents are available for your product, supplier and destination.</p>
+    <ul class="document-list">
+      <li>FSC documentation <small>FSC-C231921</small></li>
+      <li>SGS test reports</li>
+      <li>ISPM 15 treatment documentation</li>
+      <li>PPWR documentation <small>EU 2025/40</small></li>
+    </ul>
+    <a class="email" href="mailto:bobby.chang@fopek.com?subject=Packaging%20documentation%20enquiry">Request documentation</a>
+  </dialog>
+
+  <script>
+    const chooser = document.getElementById('city');
+    const detail = document.getElementById('site-detail');
+    const detailRole = detail.querySelector('.site-detail__role');
+    const frameMap = document.querySelector('.map-frame');
+    const pins = frameMap.querySelector('.map-points');
+    const leaders = frameMap.querySelector('.geo-leaders');
+    const places = [...chooser.options];
+    const byCity = new Map(places.map(place => [place.value, place]));
+    const note = frameMap.querySelector('.point-note');
+    const noteRole = note.querySelector('strong'), noteCity = note.querySelector('small');
+    const cityName = place => place.dataset.name.split(' ').pop();
+    let savedCity = chooser.value, hoverCity = null, focusCity = null, pinned = false;
+    // City-level anchors in percent of the full 1571 plate. Offsets affect the callout only.
+    const anchors = {
+      shanghai: [72.33,63.60,19,-8], beijing: [62.95,42.55,0,0],
+      cangzhou: [63.87,46.61,-15,0], qingdao: [69.58,51.65,-5,9],
+      suzhou: [70.88,63.64,-19,-3], ningbo: [72.76,67.01,9,10],
+      chongqing: [47.97,69.06,0,0], foshan: [59.28,85.96,0,0],
+      taichung: [72.53,81.84,0,0], yantai: [70.89,47.90,17,-7]
+    };
+    function showLocation() {
+      const activeCity = hoverCity || focusCity || savedCity;
+      const place = byCity.get(activeCity);
+      chooser.value = activeCity;
+      detail.dataset.kind = place.dataset.kind;
+      detailRole.textContent = place.dataset.role;
+      let activeButton;
+      for (const button of pins.children) {
+        button.setAttribute('aria-pressed', String(button.value === savedCity));
+        button.classList.toggle('is-current',button.value === activeCity);
+        if (button.value === activeCity) activeButton = button;
+      }
+      note.hidden = !activeButton || !(hoverCity || focusCity || pinned);
+      if (note.hidden) return;
+      noteRole.textContent = place.dataset.role;
+      noteCity.textContent = cityName(place);
+      note.dataset.kind = place.dataset.kind;
+      positionNote(activeButton);
+    }
+    function positionNote(button) {
+      const box = frameMap.getBoundingClientRect(), pt = button.getBoundingClientRect();
+      const x = pt.left - box.left + pt.width / 2, y = pt.top - box.top + pt.height / 2;
+      const w = note.offsetWidth, h = note.offsetHeight, gap = 15;
+      const clamp = (n, hi) => Math.max(0,Math.min(n,hi));
+      const others = [...pins.children].filter(b => b !== button).map(b => b.getBoundingClientRect());
+      const candidates = [[x-w-gap,y-h/2],[x+gap,y-h/2],[x-w/2,y-h-gap],[x-w/2,y+gap]];
+      // Prefer a clear side on this screen; keep the note off neighbouring controls and the islands inset.
+      const ranked = candidates.map(([l,t])=>{
+        const left = clamp(l,box.width-w), top = clamp(t,box.height-h);
+        const overlap = (a,b,c,d) => Math.max(0,Math.min(left+w,c)-Math.max(left,a))*Math.max(0,Math.min(top+h,d)-Math.max(top,b));
+        const collisions = others.reduce((n,r)=>n+overlap(r.left-box.left,r.top-box.top,r.right-box.left,r.bottom-box.top),0);
+        const cost = collisions*10 + overlap(x-8,y-8,x+8,y+8)*20 + overlap(box.width*.85,box.height*.7,box.width,box.height) + Math.abs(l-left)+Math.abs(t-top);
+        return {left,top,cost};
+      }).sort((a,b)=>a.cost-b.cost);
+      note.style.left = ranked[0].left+'px'; note.style.top = ranked[0].top+'px';
+    }
+    function pick(id) { savedCity = id; hoverCity = focusCity = null; pinned = true; showLocation(); }
+    function dismiss() { hoverCity = focusCity = null; pinned = false; showLocation(); }
+    function bindHover(el,id) {
+      el.addEventListener('pointerenter',e=>{ if(e.pointerType !== 'touch') { hoverCity=id; showLocation(); } });
+      el.addEventListener('pointerleave',e=>{ if(e.pointerType !== 'touch' && hoverCity === id) { hoverCity=null; showLocation(); } });
+    }
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svgMark = (type, cls) => { const el = document.createElementNS(svgNS,type); el.setAttribute('class',cls); leaders.append(el); return el; };
+    const markers = places.map(place => {
+      const button = document.createElement('button');
+      button.type = 'button'; button.value = place.value; button.className = 'map-point';
+      button.dataset.kind = place.dataset.kind;
+      button.setAttribute('aria-controls','city-role');
+      button.setAttribute('aria-label',place.dataset.role + ' — ' + cityName(place));
+      pins.append(button);
+      bindHover(button,place.value);
+      button.addEventListener('focus',()=>{if(button.matches(':focus-visible')) {focusCity=place.value;showLocation();}});
+      button.addEventListener('blur',()=>{if(focusCity===place.value){focusCity=null;showLocation();}});
+      const selectPlace = () => pick(place.value);
+      button.addEventListener('click',selectPlace);
+      const line = svgMark('line',place.dataset.kind);
+      const dot = svgMark('circle',place.dataset.kind);
+      const hit = svgMark('circle','geo-hit');
+      bindHover(hit,place.value);
+      hit.addEventListener('click',selectPlace);
+      return {id:place.value,button,line,dot,hit};
+    });
+    function layoutPoints(){
+      const {width:w,height:h} = frameMap.getBoundingClientRect();
+      if (!w || !h) return;
+      // Fan out nearby callouts instead of shifting the geography or overlapping hit targets.
+      const pts=markers.map(mark=>{
+        const [ax,ay,dx,dy]=anchors[mark.id];
+        const x=ax*w/100,y=ay*h/100;
+        return {...mark,x,y,bx:x+dx,by:y+dy};
+      });
+      for(let k=0;k<24;k++) for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],vx=b.bx-a.bx,vy=b.by-a.by,d=Math.hypot(vx,vy)||1;
+        if(d<30){const v=(30-d)/d*.51;a.bx-=vx*v;a.by-=vy*v;b.bx+=vx*v;b.by+=vy*v;}
+      }
+      // Actual-position hit circles share space with callouts; do not let neighbouring circles mask one another.
+      for(const p of pts){
+        p.button.style.left=(p.bx/w*100)+'%';p.button.style.top=(p.by/h*100)+'%';
+        const put=(el,vals)=>{for(const [k,v] of Object.entries(vals))el.setAttribute(k,v);};
+        put(p.line,{x1:p.x,y1:p.y,x2:p.bx,y2:p.by});
+        put(p.dot,{cx:p.x,cy:p.y,r:1.55});
+        const near=Math.min(...pts.filter(q=>q!==p).map(q=>Math.hypot(q.x-p.x,q.y-p.y)));
+        put(p.hit,{cx:p.x,cy:p.y,r:Math.min(7,near*.47)});
+      }
+      if(!note.hidden) showLocation();
+    }
+    layoutPoints();
+    if('ResizeObserver' in window) new ResizeObserver(layoutPoints).observe(frameMap);
+    else window.addEventListener('resize',layoutPoints);
+    const requestedCity = new URLSearchParams(location.search).get('open');
+    if (byCity.has(requestedCity)) {savedCity = requestedCity; pinned = true;}
+    chooser.addEventListener('change', () => pick(chooser.value));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape' && !note.hidden) dismiss();});
+    document.addEventListener('pointerdown',e=>{if(!note.hidden && !e.target.closest('.map-point,.geo-hit,.city-select')) dismiss();});
+    showLocation();
+
+    /* photo-controls:start */
+    {
+      const owner = detail.closest('#fopek-chat-preview') || document;
+      const viewer = owner.querySelector('.photo-viewer');
+      const frame = viewer.querySelector('.viewer-frame');
+      const full = frame.querySelector('img');
+      const zoom = viewer.querySelector('[data-zoom]');
+      let from;
+      function setZoom(on) {
+        frame.classList.toggle('is-zoomed', on);
+        zoom.setAttribute('aria-pressed', String(on));
+        zoom.textContent = on ? 'Fit photo' : 'Zoom in';
+        frame.scrollTo((frame.scrollWidth - frame.clientWidth) / 2, (frame.scrollHeight - frame.clientHeight) / 2);
+      }
+      for (const entry of owner.querySelectorAll('.photo-entry')) {
+        entry.addEventListener('click', () => {
+          from = entry;
+          const thumb = entry.querySelector('img');
+          full.alt = thumb.alt;
+          viewer.querySelector('h2').textContent = entry.dataset.title;
+          zoom.disabled = true;
+          setZoom(false);
+          full.src = entry.dataset.full || thumb.currentSrc;
+          viewer.showModal();
+        });
+      }
+      full.addEventListener('load', () => {
+        full.style.setProperty('--pixel-width', full.naturalWidth + 'px');
+        zoom.disabled = false;
+      });
+      full.addEventListener('error', () => {
+        if (!viewer.open) return;
+        const thumb = from?.querySelector('img');
+        if (thumb && full.src !== thumb.currentSrc) full.src = thumb.currentSrc;
+      });
+      zoom.addEventListener('click', () => setZoom(!frame.classList.contains('is-zoomed')));
+      viewer.querySelector('[data-dismiss]').addEventListener('click', () => viewer.close());
+      viewer.addEventListener('click', e => {
+        if (e.target !== viewer) return;
+        const r = viewer.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
+      });
+      viewer.addEventListener('close', () => { setZoom(false); full.removeAttribute('src'); from?.focus({preventScroll:true}); });
+    }
+    /* photo-controls:end */
+
+    for (const trigger of document.querySelectorAll('[data-dialog]')) {
+      const dialog = document.getElementById(trigger.dataset.dialog);
+      trigger.addEventListener('click', () => dialog.showModal());
+      dialog.addEventListener('close', () => trigger.focus());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+    }
+  </script>
 </body>
 </html>
