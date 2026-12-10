@@ -213,6 +213,9 @@
     #about .eyebrow { margin:0 0 .35rem; }
     #about p + p { margin-top:.85rem; }
     #about .service-pledge { padding-top:.85rem; border-top:1px solid var(--hairline); color:var(--ink); }
+    .about-contacts { display:flex; align-items:center; flex-wrap:wrap; gap:0 1.4rem; margin-top:.85rem; }
+    .about-contacts .email { margin:0; white-space:nowrap; }
+    .about-contacts .phone { font-variant-numeric:tabular-nums; }
     .note-leader { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
     .note-leader path { fill:none; stroke:#446753; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
     .note-leader[data-kind="personal"] path { stroke:var(--brass); }
@@ -232,6 +235,7 @@
     }
     .footer address { margin-block: .4rem; font-style: normal; }
     .footer address strong { display: block; color: var(--ink); font-weight: 600; font-size: .92rem; line-height: 1.45; margin-bottom: .12rem; }
+    .footer .company-cn { display:block; font-family:"PingFang SC","Microsoft YaHei",sans-serif; font-size:.8rem; letter-spacing:.05em; color:var(--secondary); margin:.13rem 0 .24rem; }
     .footer__utilities { display: flex; gap: 1rem; align-items: center; }
     .footer__link {
       padding: .55rem 0;
@@ -375,7 +379,7 @@
     </main>
 
     <footer class="footer">
-      <address><strong>FOPEK Supply Chain Management (Shanghai) Co., Ltd.</strong>Tower A Suite 1001 · No. 18 Lane Gushan N. Rd, Shanghai 200135</address>
+      <address><strong>FOPEK Supply Chain Management (Shanghai) Co., Ltd.</strong><span class="company-cn" lang="zh-CN">孚贝供应链管理（上海）有限公司</span>Tower A Suite 1001 · No. 18 Lane Gushan N. Rd, Shanghai 200135</address>
       <div class="footer__utilities">
         <button class="footer__link" type="button" data-dialog="documentation" aria-haspopup="dialog">Standards &amp; documentation</button>
         <span>© 2026 FOPEK</span>
@@ -391,7 +395,10 @@
     <p>We keep communication straightforward. Our experience making and supplying wooden packaging helps us spot what a brief leaves unsaid and ask only the questions that matter for the product.</p>
     <p>Our supply network spans three production sites and warehouses across China, backed by continued investment in manufacturing capacity. We coordinate the export documentation for each order.</p>
     <p class="service-pledge">Our commitment begins with the order and extends beyond delivery. We take responsibility for after-sales issues and see them through to resolution.</p>
-    <a class="email" href="mailto:bobby.chang@fopek.com">bobby.chang@fopek.com</a>
+    <div class="about-contacts">
+      <a class="email" href="mailto:bobby.chang@fopek.com">bobby.chang@fopek.com</a>
+      <a class="email phone" href="tel:+8618017858456">+86 180 1785 8456</a>
+    </div>
   </dialog>
 
   <dialog id="collars" aria-labelledby="collars-title">
