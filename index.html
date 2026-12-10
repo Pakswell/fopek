@@ -150,7 +150,7 @@
       width: min(100%, 43rem);
       justify-self: center;
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto minmax(0, 1fr);
       padding: clamp(.85rem, 1.65vw, 1.45rem);
       border: 1px solid var(--hairline);
       border-radius: .8rem;
@@ -171,44 +171,33 @@
     .map-frame > img, .geo-leaders, .map-points { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
     .map-frame > img { filter: drop-shadow(0 1px 0 #a5b6a3) drop-shadow(0 2px 1px #30453420) drop-shadow(0 7px 7px #3545350b); }
     .map-points, .geo-leaders { pointer-events: none; }
-    .geo-leaders line { stroke: #395b4c; stroke-width: 1; opacity: .7; }
+    .geo-leaders line { stroke: #506f60; stroke-width: .85; opacity: .65; }
     .geo-leaders line.personal { stroke: var(--brass); }
     .geo-leaders circle { fill: #28503e; }
     .geo-leaders circle.personal { fill: var(--brass); }
     .geo-leaders .geo-hit { cursor: pointer; fill: transparent; pointer-events: all; }
-    .map-point { --point: #28543f; pointer-events: auto; position: absolute; display: grid; place-items: center; background: transparent; border: none; width: 26px; height: 26px; padding: 0; translate: -50% -50%; border-radius: 50%; z-index: 1; }
+    .network { --target: 30px; --pin-gap: 32px; }
+    @media (pointer: coarse) { .network { --target: 44px; --pin-gap: 45px; } }
+    .map-point { --point: #28543f; pointer-events: auto; position: absolute; display: grid; place-items: center; background: transparent; border: none; width: var(--target); height: var(--target); -webkit-tap-highlight-color: transparent; padding: 0; translate: -50% -50%; border-radius: 50%; z-index: 1; }
     .map-point::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--point, #28543f); border: 1.5px solid #fff; box-shadow: 0 0 0 1px var(--point, #28543f); }
     .map-point[data-kind="wh"]::before { background: #fff; border: 2px solid #41624f; box-shadow: 0 0 0 1px white; }
     .map-point[data-kind="prod"]::before { border-radius: 2px; }
-    .map-point[data-kind="partner"]::before { background: #fff; border: 1.5px dashed #28543f; box-shadow: none; }
+    .map-point[data-kind="partner"]::before { width: 8px; height: 8px; background: #446b59; border: 0; box-shadow: none; }
     .map-point[data-kind="personal"] { --point: var(--brass); }
     .map-point[data-kind="personal"]::before { background: #fffcf4; border: 1.8px solid var(--brass); box-shadow: none; rotate: 45deg; border-radius: 1px; }
-    .map-point.is-current::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--point); border-radius: 50%; background: transparent; opacity: .65; }
+    .map-point.is-current:not([data-kind="partner"])::after { content: ""; position: absolute; width: 20px; height: 20px; top: 50%; left: 50%; translate: -50% -50%; border: 1px solid var(--point); border-radius: 50%; background: transparent; opacity: .65; }
     .map-point:hover::before { scale: 1.16; }
     .map-point:focus-visible { z-index: 3; outline: 2px solid var(--point); outline-offset: -1px; }
+    .map-point[data-kind="partner"].is-current::before { scale: 1.2; }
+    @media (forced-colors: active) {
+      .map-point[data-kind="partner"]::before { background: ButtonText; forced-color-adjust: none; }
+      .geo-leaders line { stroke: CanvasText; }
+    }
     .point-note { position: absolute; z-index: 4; pointer-events: none; width: max-content; max-width: min(12.5rem, 70%); padding: .44rem .65rem .48rem; border: 1px solid #c8d1c4; border-radius: .4rem; background: #fcfbf6; color: var(--ink); box-shadow: 0 3px 10px #24382d0e; }
     .point-note[hidden] { display: none; }
     .point-note strong { display: block; font: 650 .9rem/1.27 var(--display); color: var(--deep); }
     .point-note small { display: block; margin-top: .12rem; font: 500 .78rem/1.3 var(--ui); color: var(--secondary); }
     .point-note[data-kind="personal"] strong { color: var(--brass); }
-    .network__controls { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .8rem .1rem 0; border-top: 1px solid #cdd3c6; }
-    @media (min-width: 901px) {
-      .network { grid-template-rows: auto minmax(0, 1fr); }
-      .network__controls { display: none; }
-    }
-    .location-detail { position: relative; padding-left: 1.05rem; min-width: 0; }
-    .location-detail::before { content: ""; position: absolute; left: 0; top: 1.03rem; width: .45rem; height: .45rem; border-radius: 50%; background: var(--deep); }
-    .location-detail[data-kind="wh"]::before { background: transparent; border: 1.5px solid var(--deep); }
-    .location-detail[data-kind="prod"]::before { border-radius: 1px; }
-    .location-detail[data-kind="partner"]::before { background: transparent; border: 1px dashed var(--deep); }
-    .location-detail[data-kind="personal"]::before { rotate: 45deg; border-radius: 1px; border: 1.5px solid var(--brass); background: #fbf3df; }
-    .city-select { position: relative; display: inline-block; max-width: 100%; }
-    .city-select:after { content: ""; position: absolute; right: .4rem; top: 43%; width: .37rem; height: .37rem; rotate: 45deg; border: solid var(--deep); border-width: 0 1.5px 1.5px 0; pointer-events: none; }
-    #city { display: block; appearance: none; cursor: pointer; width: 100%; min-height: 2.5rem; padding: .15rem 1.5rem .15rem .05rem; border: 0; border-radius: 3px; background: transparent; font: 630 1.08rem/1.25 var(--display); color: var(--ink); }
-    .city-select { width: max-content; }
-    @supports (field-sizing: content) { #city { field-sizing: content; width: auto; } }
-    #city:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
-    .site-detail__role { color: var(--secondary); font: 500 .84rem/1.4 var(--ui); min-height: 1.4em; }
     .map-info { padding: .6rem 0 .6rem .4rem; background: none; border: 0; color: var(--muted); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: .22em; white-space: nowrap; font: 500 .77rem/1.4 var(--ui); }
     .map-info:hover { color: var(--deep); text-decoration-color: currentColor; }
     .footer {
@@ -275,14 +264,11 @@
       .email { margin-top: .65rem; }
       .network { padding: .8rem; }
       .map-well { aspect-ratio: 2025 / 1562; }
-      .site-detail__role { font-size: .78rem; }
-      select { font-size: 1rem; }
       .footer { padding-bottom: .45rem; }
     }
     @media (max-width: 360px) {
       .logo { height: 1.8rem; }
       .topbar p { font-size: .69rem; }
-      .network__controls { gap: .4rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -345,34 +331,22 @@
             <div class="map-frame" role="group" aria-label="Interactive China network. Select a point to see its city and role.">
               <img src="assets/china-network-study.svg" width="2025" height="1562" alt="FOPEK’s network in China, with the South China Sea islands shown in an inset.">
               <svg class="geo-leaders" aria-hidden="true" focusable="false"></svg>
-              <div class="map-points"></div>
+              <div class="map-points">
+                <button type="button" class="map-point" value="shanghai" data-kind="hq" data-city="Shanghai" data-role="China HQ" aria-label="Shanghai — China HQ"></button>
+                <button type="button" class="map-point" value="beijing" data-kind="wh" data-city="Beijing" data-role="Warehouse" aria-label="Beijing — Warehouse"></button>
+                <button type="button" class="map-point" value="cangzhou" data-kind="partner" data-city="Cangzhou" data-role="Production partner · Warehouse" aria-label="Hebei Cangzhou — Production partner · Warehouse"></button>
+                <button type="button" class="map-point" value="qingdao" data-kind="wh" data-city="Qingdao" data-role="Warehouse" aria-label="Shandong Qingdao — Warehouse"></button>
+                <button type="button" class="map-point" value="suzhou" data-kind="prod" data-city="Suzhou" data-role="Pallet collar production" aria-label="Jiangsu Suzhou — Pallet collar production"></button>
+                <button type="button" class="map-point" value="ningbo" data-kind="prod" data-city="Ningbo" data-role="Production" aria-label="Zhejiang Ningbo — Production"></button>
+                <button type="button" class="map-point" value="chongqing" data-kind="wh" data-city="Chongqing" data-role="Warehouse" aria-label="Chongqing — Warehouse"></button>
+                <button type="button" class="map-point" value="foshan" data-kind="wh" data-city="Foshan" data-role="Warehouse" aria-label="Guangdong Foshan — Warehouse"></button>
+                <button type="button" class="map-point" value="taichung" data-kind="partner" data-city="Taichung" data-role="Partner · EPAL pallet and collar supply" aria-label="Taiwan Taichung — Partner · EPAL pallet and collar supply"></button>
+                <button type="button" class="map-point" value="yantai" data-kind="personal" data-city="Yantai" data-role="Bobby’s hometown" aria-label="Yantai — Bobby’s hometown"></button>
+              </div>
               <div class="point-note" aria-hidden="true" hidden><strong></strong><small></small></div>
             </div>
           </div>
         </figure>
-        <div class="network__controls">
-          <div class="location-detail" id="site-detail" data-kind="hq">
-            <div class="city-select">
-              <select id="city" aria-label="Choose a location" aria-controls="city-role">
-                <optgroup label="Business locations">
-                  <option value="shanghai" data-name="Shanghai" data-role="China HQ" data-kind="hq">Shanghai</option>
-                  <option value="beijing" data-name="Beijing" data-role="Warehouse" data-kind="wh">Beijing</option>
-                  <option value="cangzhou" data-name="Hebei Cangzhou" data-role="Production partner · Warehouse" data-kind="partner">Hebei Cangzhou</option>
-                  <option value="qingdao" data-name="Shandong Qingdao" data-role="Warehouse" data-kind="wh">Shandong Qingdao</option>
-                  <option value="suzhou" data-name="Jiangsu Suzhou" data-role="Pallet collar production" data-kind="prod">Jiangsu Suzhou</option>
-                  <option value="ningbo" data-name="Zhejiang Ningbo" data-role="Production" data-kind="prod">Zhejiang Ningbo</option>
-                  <option value="chongqing" data-name="Chongqing" data-role="Warehouse" data-kind="wh">Chongqing</option>
-                  <option value="foshan" data-name="Guangdong Foshan" data-role="Warehouse" data-kind="wh">Guangdong Foshan</option>
-                  <option value="taichung" data-name="Taiwan Taichung" data-role="Partner · EPAL pallet and collar supply" data-kind="partner">Taiwan Taichung</option>
-                </optgroup>
-                <optgroup label="Personal note">
-                  <option value="yantai" data-name="Yantai" data-role="Bobby’s hometown" data-kind="personal">Yantai, Shandong</option>
-                </optgroup>
-              </select>
-            </div>
-            <p class="site-detail__role" id="city-role" aria-live="polite" aria-atomic="true">China HQ</p>
-          </div>
-        </div>
       </section>
     </main>
 
@@ -452,18 +426,14 @@
   </dialog>
 
   <script>
-    const chooser = document.getElementById('city');
-    const detail = document.getElementById('site-detail');
-    const detailRole = detail.querySelector('.site-detail__role');
     const frameMap = document.querySelector('.map-frame');
     const pins = frameMap.querySelector('.map-points');
     const leaders = frameMap.querySelector('.geo-leaders');
-    const places = [...chooser.options];
+    const places = [...pins.querySelectorAll('button.map-point')];
     const byCity = new Map(places.map(place => [place.value, place]));
     const note = frameMap.querySelector('.point-note');
     const noteRole = note.querySelector('strong'), noteCity = note.querySelector('small');
-    const cityName = place => place.dataset.name.split(' ').pop();
-    let savedCity = chooser.value, hoverCity = null, focusCity = null, pinned = false;
+    let savedCity = 'shanghai', hoverCity = null, focusCity = null, pinned = false;
     // City-level anchors in percent of the full 1571 plate. Offsets affect the callout only.
     const anchors = {
       shanghai: [72.33,63.60,19,-8], beijing: [62.95,42.55,0,0],
@@ -475,9 +445,6 @@
     function showLocation() {
       const activeCity = hoverCity || focusCity || savedCity;
       const place = byCity.get(activeCity);
-      chooser.value = activeCity;
-      detail.dataset.kind = place.dataset.kind;
-      detailRole.textContent = place.dataset.role;
       let activeButton;
       for (const button of pins.children) {
         button.setAttribute('aria-pressed', String(button.value === savedCity));
@@ -487,7 +454,7 @@
       note.hidden = !activeButton || !(hoverCity || focusCity || pinned);
       if (note.hidden) return;
       noteRole.textContent = place.dataset.role;
-      noteCity.textContent = cityName(place);
+      noteCity.textContent = place.dataset.city;
       note.dataset.kind = place.dataset.kind;
       positionNote(activeButton);
     }
@@ -516,24 +483,18 @@
     }
     const svgNS = 'http://www.w3.org/2000/svg';
     const svgMark = (type, cls) => { const el = document.createElementNS(svgNS,type); el.setAttribute('class',cls); leaders.append(el); return el; };
-    const markers = places.map(place => {
-      const button = document.createElement('button');
-      button.type = 'button'; button.value = place.value; button.className = 'map-point';
-      button.dataset.kind = place.dataset.kind;
-      button.setAttribute('aria-controls','city-role');
-      button.setAttribute('aria-label',place.dataset.role + ' — ' + cityName(place));
-      pins.append(button);
-      bindHover(button,place.value);
-      button.addEventListener('focus',()=>{if(button.matches(':focus-visible')) {focusCity=place.value;showLocation();}});
-      button.addEventListener('blur',()=>{if(focusCity===place.value){focusCity=null;showLocation();}});
-      const selectPlace = () => pick(place.value);
+    const markers = places.map(button => {
+      bindHover(button,button.value);
+      button.addEventListener('focus',()=>{if(button.matches(':focus-visible')) {focusCity=button.value;showLocation();}});
+      button.addEventListener('blur',()=>{if(focusCity===button.value){focusCity=null;showLocation();}});
+      const selectPlace = () => pick(button.value);
       button.addEventListener('click',selectPlace);
-      const line = svgMark('line',place.dataset.kind);
-      const dot = svgMark('circle',place.dataset.kind);
+      const line = svgMark('line',button.dataset.kind);
+      const dot = svgMark('circle',button.dataset.kind);
       const hit = svgMark('circle','geo-hit');
-      bindHover(hit,place.value);
+      bindHover(hit,button.value);
       hit.addEventListener('click',selectPlace);
-      return {id:place.value,button,line,dot,hit};
+      return {id:button.value,button,line,dot,hit};
     });
     function layoutPoints(){
       const {width:w,height:h} = frameMap.getBoundingClientRect();
@@ -544,16 +505,19 @@
         const x=ax*w/100,y=ay*h/100;
         return {...mark,x,y,bx:x+dx,by:y+dy};
       });
-      for(let k=0;k<24;k++) for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
+      const separation = parseFloat(getComputedStyle(frameMap).getPropertyValue('--pin-gap'));
+      for(let k=0;k<48;k++) for(let i=0;i<pts.length;i++) for(let j=i+1;j<pts.length;j++){
         const a=pts[i],b=pts[j],vx=b.bx-a.bx,vy=b.by-a.by,d=Math.hypot(vx,vy)||1;
-        if(d<30){const v=(30-d)/d*.51;a.bx-=vx*v;a.by-=vy*v;b.bx+=vx*v;b.by+=vy*v;}
+        if(d<separation){const v=(separation-d)/d*.51;a.bx-=vx*v;a.by-=vy*v;b.bx+=vx*v;b.by+=vy*v;}
       }
       // Actual-position hit circles share space with callouts; do not let neighbouring circles mask one another.
       for(const p of pts){
         p.button.style.left=(p.bx/w*100)+'%';p.button.style.top=(p.by/h*100)+'%';
         const put=(el,vals)=>{for(const [k,v] of Object.entries(vals))el.setAttribute(k,v);};
         put(p.line,{x1:p.x,y1:p.y,x2:p.bx,y2:p.by});
-        put(p.dot,{cx:p.x,cy:p.y,r:1.55});
+        const showLeader = Math.hypot(p.bx-p.x,p.by-p.y)>9;
+        p.line.style.display = p.dot.style.display = showLeader ? '' : 'none';
+        put(p.dot,{cx:p.x,cy:p.y,r:1.15});
         const near=Math.min(...pts.filter(q=>q!==p).map(q=>Math.hypot(q.x-p.x,q.y-p.y)));
         put(p.hit,{cx:p.x,cy:p.y,r:Math.min(7,near*.47)});
       }
@@ -564,14 +528,13 @@
     else window.addEventListener('resize',layoutPoints);
     const requestedCity = new URLSearchParams(location.search).get('open');
     if (byCity.has(requestedCity)) {savedCity = requestedCity; pinned = true;}
-    chooser.addEventListener('change', () => pick(chooser.value));
     document.addEventListener('keydown',e=>{if(e.key==='Escape' && !note.hidden) dismiss();});
-    document.addEventListener('pointerdown',e=>{if(!note.hidden && !e.target.closest('.map-point,.geo-hit,.city-select')) dismiss();});
+    document.addEventListener('pointerdown',e=>{if(!note.hidden && !e.target.closest('.map-point,.geo-hit')) dismiss();});
     showLocation();
 
     /* photo-controls:start */
     {
-      const owner = detail.closest('#fopek-chat-preview') || document;
+      const owner = frameMap.closest('#fopek-chat-preview') || document;
       const viewer = owner.querySelector('.photo-viewer');
       const frame = viewer.querySelector('.viewer-frame');
       const full = frame.querySelector('img');
