@@ -52,6 +52,16 @@
       gap: 1rem;
     }
     .logo { display: block; width: auto; height: clamp(2rem, 5vh, 2.75rem); }
+    .brand-lockup { display:inline-flex; align-items:center; flex:none; gap:clamp(.5rem,.8vw,.9rem); }
+    .brand-lockup .brand-cn { display:block; width:auto; height:clamp(1.3rem,3.35vh,1.95rem); transform:translateY(-.055em); font-size:clamp(24px,2.5vw,36px); }
+    @media (min-width:80rem) and (min-height:43rem) {
+      .brand-lockup .brand-cn { height:clamp(1.9rem,1.93vw,2.6rem); }
+    }
+    @media (max-width:420px) {
+      .brand-lockup { gap:.45rem; }
+      .brand-lockup .brand-cn { height:clamp(1.25rem,5.8vw,1.5rem); }
+      .topbar p { max-width:14em; text-wrap:balance; }
+    }
     .topbar p, .eyebrow {
       color: var(--muted);
       font-size: .75rem;
@@ -198,6 +208,16 @@
     .point-note strong { display: block; font: 650 .9rem/1.27 var(--display); color: var(--deep); }
     .point-note small { display: block; margin-top: .12rem; font: 500 .78rem/1.3 var(--ui); color: var(--secondary); }
     .point-note[data-kind="personal"] strong { color: var(--brass); }
+    button.email { border:0; background:none; padding-inline:0; text-decoration-line:underline; }
+    #about { width:min(35rem,calc(100% - 2rem)); }
+    #about .eyebrow { margin:0 0 .35rem; }
+    #about p + p { margin-top:.85rem; }
+    #about .service-pledge { padding-top:.85rem; border-top:1px solid var(--hairline); color:var(--ink); }
+    .note-leader { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; }
+    .note-leader path { fill:none; stroke:#446753; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
+    .note-leader[data-kind="personal"] path { stroke:var(--brass); }
+    .note-leader[hidden] { display:none; }
+    @media (forced-colors: active) { .note-leader path { stroke:CanvasText; } }
     .map-info { padding: .6rem 0 .6rem .4rem; background: none; border: 0; color: var(--muted); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: .22em; white-space: nowrap; font: 500 .77rem/1.4 var(--ui); }
     .map-info:hover { color: var(--deep); text-decoration-color: currentColor; }
     .footer {
@@ -297,7 +317,10 @@
 <body>
   <div class="shell">
     <header class="topbar">
-      <img class="logo" src="assets/fopek-logo-trim.png" width="140" height="54" alt="FOPEK">
+      <div class="brand-lockup">
+        <img class="logo" src="assets/fopek-logo-trim.png" width="140" height="54" alt="FOPEK">
+        <img class="brand-cn" src="assets/fopek-cn-dot.svg" width="224" height="122" alt="孚贝" lang="zh-CN">
+      </div>
       <p>Packaging supply chain · Since 2018</p>
     </header>
 
@@ -318,7 +341,7 @@
           </ul>
         </section>
 
-        <a class="email" href="mailto:bobby.chang@fopek.com">Email FOPEK</a>
+        <button class="email" type="button" data-dialog="about" aria-haspopup="dialog">About FOPEK</button>
       </section>
 
       <section class="network" aria-labelledby="network">
@@ -334,15 +357,16 @@
               <div class="map-points">
                 <button type="button" class="map-point" value="shanghai" data-kind="hq" data-city="Shanghai" data-role="China HQ" aria-label="Shanghai — China HQ"></button>
                 <button type="button" class="map-point" value="beijing" data-kind="wh" data-city="Beijing" data-role="Warehouse" aria-label="Beijing — Warehouse"></button>
-                <button type="button" class="map-point" value="cangzhou" data-kind="partner" data-city="Cangzhou" data-role="Production partner · Warehouse" aria-label="Hebei Cangzhou — Production partner · Warehouse"></button>
+                <button type="button" class="map-point" value="cangzhou" data-kind="partner" data-city="Cangzhou" data-site="Partner site" data-role="Production · Warehouse" aria-label="Hebei Cangzhou — Partner site: Production · Warehouse"></button>
                 <button type="button" class="map-point" value="qingdao" data-kind="wh" data-city="Qingdao" data-role="Warehouse" aria-label="Shandong Qingdao — Warehouse"></button>
-                <button type="button" class="map-point" value="suzhou" data-kind="prod" data-city="Suzhou" data-role="Pallet collar production" aria-label="Jiangsu Suzhou — Pallet collar production"></button>
+                <button type="button" class="map-point" value="suzhou" data-kind="prod" data-city="Suzhou" data-role="Production" aria-label="Jiangsu Suzhou — Production"></button>
                 <button type="button" class="map-point" value="ningbo" data-kind="prod" data-city="Ningbo" data-role="Production" aria-label="Zhejiang Ningbo — Production"></button>
                 <button type="button" class="map-point" value="chongqing" data-kind="wh" data-city="Chongqing" data-role="Warehouse" aria-label="Chongqing — Warehouse"></button>
                 <button type="button" class="map-point" value="foshan" data-kind="wh" data-city="Foshan" data-role="Warehouse" aria-label="Guangdong Foshan — Warehouse"></button>
                 <button type="button" class="map-point" value="taichung" data-kind="partner" data-city="Taichung" data-role="Partner · EPAL pallet and collar supply" aria-label="Taiwan Taichung — Partner · EPAL pallet and collar supply"></button>
                 <button type="button" class="map-point" value="yantai" data-kind="personal" data-city="Yantai" data-role="Bobby’s hometown" aria-label="Yantai — Bobby’s hometown"></button>
               </div>
+              <svg class="note-leader" aria-hidden="true" focusable="false" hidden><path pathLength="1"></path></svg>
               <div class="point-note" aria-hidden="true" hidden><strong></strong><small></small></div>
             </div>
           </div>
@@ -358,6 +382,17 @@
       </div>
     </footer>
   </div>
+
+  <dialog id="about" aria-labelledby="about-title">
+    <div class="dialog-head">
+      <div><p class="eyebrow">About FOPEK · Shanghai, since 2018</p><h2 id="about-title">How we work</h2></div>
+      <form method="dialog"><button class="close" aria-label="Close company introduction">×</button></form>
+    </div>
+    <p>We keep communication straightforward. Our experience making and supplying wooden packaging helps us spot what a brief leaves unsaid and ask only the questions that matter for the product.</p>
+    <p>Our supply network spans three production sites and warehouses across China, backed by continued investment in manufacturing capacity. We coordinate the export documentation for each order.</p>
+    <p class="service-pledge">Our commitment begins with the order and extends beyond delivery. We take responsibility for after-sales issues and see them through to resolution.</p>
+    <a class="email" href="mailto:bobby.chang@fopek.com">bobby.chang@fopek.com</a>
+  </dialog>
 
   <dialog id="collars" aria-labelledby="collars-title">
     <div class="dialog-head">
@@ -433,6 +468,12 @@
     const byCity = new Map(places.map(place => [place.value, place]));
     const note = frameMap.querySelector('.point-note');
     const noteRole = note.querySelector('strong'), noteCity = note.querySelector('small');
+    const calloutLine = frameMap.querySelector('.note-leader');
+    const nib = calloutLine.querySelector('path');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let annotated = null, draw = null, reveal = null;
+    function stopDrawing() { draw?.cancel(); reveal?.cancel(); draw = reveal = null; }
+    reducedMotion.addEventListener?.('change', stopDrawing);
     let savedCity = 'shanghai', hoverCity = null, focusCity = null, pinned = false;
     // City-level anchors in percent of the full 1571 plate. Offsets affect the callout only.
     const anchors = {
@@ -452,28 +493,55 @@
         if (button.value === activeCity) activeButton = button;
       }
       note.hidden = !activeButton || !(hoverCity || focusCity || pinned);
-      if (note.hidden) return;
+      if (note.hidden) {
+        calloutLine.setAttribute('hidden','');
+        annotated = null; stopDrawing(); return;
+      }
+      const isNew = annotated !== activeCity;
+      annotated = activeCity;
       noteRole.textContent = place.dataset.role;
-      noteCity.textContent = place.dataset.city;
+      noteCity.textContent = [place.dataset.city, place.dataset.site].filter(Boolean).join(' · ');
       note.dataset.kind = place.dataset.kind;
+      calloutLine.dataset.kind = place.dataset.kind;
+      calloutLine.removeAttribute('hidden');
       positionNote(activeButton);
+      if (isNew) {
+        stopDrawing();
+        if (!reducedMotion.matches && nib.animate) {
+          draw = nib.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:225,easing:'cubic-bezier(.28,.08,.3,1)'});
+          reveal = note.animate([{opacity:0},{opacity:1}],{delay:160,duration:135,fill:'backwards',easing:'ease-out'});
+        }
+      }
     }
     function positionNote(button) {
       const box = frameMap.getBoundingClientRect(), pt = button.getBoundingClientRect();
       const x = pt.left - box.left + pt.width / 2, y = pt.top - box.top + pt.height / 2;
-      const w = note.offsetWidth, h = note.offsetHeight, gap = 15;
+      const w = note.offsetWidth, h = note.offsetHeight, gap = box.width < 420 ? 29 : 42;
       const clamp = (n, hi) => Math.max(0,Math.min(n,hi));
       const others = [...pins.children].filter(b => b !== button).map(b => b.getBoundingClientRect());
-      const candidates = [[x-w-gap,y-h/2],[x+gap,y-h/2],[x-w/2,y-h-gap],[x-w/2,y+gap]];
+      const rise = Math.min(15, gap / 3);
+      const candidates = [[x-w-gap,y-h/2-rise,'left'],[x+gap,y-h/2-rise,'right'],
+        [x-w-gap,y-h/2+rise,'left'],[x+gap,y-h/2+rise,'right'],[x-w/2,y-h-gap,'top'],[x-w/2,y+gap,'bottom'],
+        [x-w-gap,y-h-gap,'left'],[x-w-gap,y+gap,'left'],[x+gap,y-h-gap,'right'],[x+gap,y+gap,'right']];
       // Prefer a clear side on this screen; keep the note off neighbouring controls and the islands inset.
-      const ranked = candidates.map(([l,t])=>{
+      const ranked = candidates.map(([l,t,side])=>{
         const left = clamp(l,box.width-w), top = clamp(t,box.height-h);
         const overlap = (a,b,c,d) => Math.max(0,Math.min(left+w,c)-Math.max(left,a))*Math.max(0,Math.min(top+h,d)-Math.max(top,b));
         const collisions = others.reduce((n,r)=>n+overlap(r.left-box.left,r.top-box.top,r.right-box.left,r.bottom-box.top),0);
-        const cost = collisions*10 + overlap(x-8,y-8,x+8,y+8)*20 + overlap(box.width*.85,box.height*.7,box.width,box.height) + Math.abs(l-left)+Math.abs(t-top);
-        return {left,top,cost};
-      }).sort((a,b)=>a.cost-b.cost);
-      note.style.left = ranked[0].left+'px'; note.style.top = ranked[0].top+'px';
+        const ex = side==='left' ? left+w : side==='right' ? left : left+w/2;
+        const ey = side==='top' ? top+h : side==='bottom' ? top : top+h/2;
+        const distance = Math.hypot(ex-x,ey-y);
+        const clearance = side==='left'?x-ex:side==='right'?ex-x:side==='top'?y-ey:ey-y;
+        const shortfall = Math.max(0,gap-5-clearance);
+        const cost = collisions*10 + overlap(x-8,y-8,x+8,y+8)*20 + overlap(box.width*.85,box.height*.7,box.width,box.height)*3 + Math.abs(l-left)+Math.abs(t-top) + shortfall*160 + distance*.05;
+        return {left,top,cost,ex,ey,side,usable:clearance>=gap-6};
+      }).sort((a,b)=>Number(b.usable)-Number(a.usable)||a.cost-b.cost);
+      const {left,top,ex,ey,side} = ranked[0];
+      note.style.left = left+'px'; note.style.top = top+'px';
+      const bx = side==='left'||side==='right' ? ex + Math.sign(x-ex)*Math.min(12,Math.abs(x-ex)/3) : ex;
+      const by = side==='top'||side==='bottom' ? ey + Math.sign(y-ey)*Math.min(12,Math.abs(y-ey)/3) : ey;
+      const span = Math.hypot(bx-x,by-y)||1, start = Math.min(span,button.dataset.kind==='partner'?5:10);
+      nib.setAttribute('d', 'M '+(x+(bx-x)*start/span)+' '+(y+(by-y)*start/span)+' L '+bx+' '+by+' L '+ex+' '+ey);
     }
     function pick(id) { savedCity = id; hoverCity = focusCity = null; pinned = true; showLocation(); }
     function dismiss() { hoverCity = focusCity = null; pinned = false; showLocation(); }
