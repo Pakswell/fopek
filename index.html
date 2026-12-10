@@ -224,19 +224,24 @@
     .map-info { padding: .6rem 0 .6rem .4rem; background: none; border: 0; color: var(--muted); text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: .22em; white-space: nowrap; font: 500 .77rem/1.4 var(--ui); }
     .map-info:hover { color: var(--deep); text-decoration-color: currentColor; }
     .footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: start;
+      gap: .1rem 2rem;
+      padding-top: .65rem;
       border-top: 1px solid var(--hairline);
       color: var(--secondary);
       font-size: .8rem;
     }
-    .footer address { margin-block: .4rem; font-style: normal; }
+    .footer address { margin: 0; font-style: normal; }
     .footer address strong { display: block; color: var(--ink); font-weight: 600; font-size: .92rem; line-height: 1.45; margin-bottom: .12rem; }
-    .footer .company-cn { display:block; font-family:"PingFang SC","Microsoft YaHei",sans-serif; font-size:.8rem; letter-spacing:.05em; color:var(--secondary); margin:.13rem 0 .24rem; }
-    .footer__utilities { display: flex; gap: 1rem; align-items: center; }
+    .footer address[lang="zh-CN"] { justify-self:end; font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
+    .footer address[lang="zh-CN"] strong { font-size:.88rem; }
+    .footer__utilities { grid-column:1/-1; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0 1rem; align-items:center; color:var(--muted); }
+    @media (max-width: 660px) {
+      .footer { grid-template-columns:1fr; gap:.7rem; }
+      .footer address[lang="zh-CN"] { justify-self:start; }
+    }
     .footer__link {
       padding: .55rem 0;
       min-height: 2.75rem;
@@ -378,8 +383,9 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <address><strong>FOPEK Supply Chain Management (Shanghai) Co., Ltd.</strong><span class="company-cn" lang="zh-CN">孚贝供应链管理（上海）有限公司</span>Tower A Suite 1001 · No. 18 Lane Gushan N. Rd, Shanghai 200135</address>
+    <footer class="footer" id="office">
+      <address lang="en"><strong>FOPEK Supply Chain Management (Shanghai) Co., Ltd.</strong>Tower A Suite 1001 · No. 18 Lane Gushan N. Rd, Shanghai 200135</address>
+      <address lang="zh-CN"><strong>孚贝供应链管理（上海）有限公司</strong>上海市浦东新区崮山北路18弄中企未来企业中心A座1001室</address>
       <div class="footer__utilities">
         <button class="footer__link" type="button" data-dialog="documentation" aria-haspopup="dialog">Standards &amp; documentation</button>
         <span>© 2026 FOPEK</span>
