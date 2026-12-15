@@ -87,7 +87,8 @@
     /* photo-viewer:start */
     .photo-entry { display: block; width: 100%; padding: 0; border: 0; text-align: left; background: transparent; margin-bottom: .9rem; cursor: zoom-in; }
     /* WebKit can mark restored dialog focus as keyboard-visible after a tap. */
-    :root[data-pointer-input] .photo-entry:focus { outline: none; }
+    :root[data-pointer-input] .photo-entry:focus,
+    :root[data-pointer-input] #about .close:focus { outline: none; }
     .photo-entry .stock-study { margin: 0; }
     .photo-meta { display: flex; justify-content: space-between; align-items: center; gap: .4rem; padding-top: .35rem; color: var(--secondary); font-size: .8rem; }
     .photo-meta .view-photo { margin-left: auto; color: var(--deep); text-decoration: underline; text-underline-offset: .2em; }
@@ -238,7 +239,7 @@
     .footer address { margin-block:.4rem; font-style:normal; }
     .footer address strong { display: block; color: var(--ink); font-weight: 600; font-size: .92rem; line-height: 1.45; margin-bottom: .12rem; }
     .footer address { text-wrap: pretty; }
-    .footer address span { white-space: nowrap; }
+    .footer address span, #about .eyebrow .location { white-space: nowrap; }
     .footer address[lang="en"] strong span { display: inline-block; }
     .footer address[lang="zh-CN"] > span { display: inline-block; white-space: normal; }
     @media (max-width: 420px) {
@@ -288,12 +289,21 @@
     .document-list { margin: 1.1rem 0 0; padding: 0; list-style: none; }
     .document-list li { padding-block: .6rem; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .08rem .65rem; }
     .document-list small { font-size: .8rem; color: var(--secondary); }
-    button:where(:not(#about *, [data-dialog="about"])) { -webkit-tap-highlight-color: transparent; }
-    .viewer-bar button:active, :where(dialog:not(#about)) .close:active, #documentation .email:active, .footer__link:active { color: var(--deep); background-color: #215c420b; }
-    dialog:where(:not(#about)) :is(h2, p) { text-wrap: pretty; }
+    .dialog-head > div { min-width: 0; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .viewer-bar button:active, .close:active, .email:active, .footer__link:active { color: var(--deep); background-color: #215c420b; }
+    dialog h2, dialog p { text-wrap: pretty; }
+    @media (max-width: 424px) {
+      #about .eyebrow .location { display: block; }
+      #about .eyebrow .separator { display: none; }
+    }
     @media (max-width: 470px) {
       .document-list small { flex-basis: 100%; }
-      :where(dialog:not(#about)) .dialog-head h2 { font-size: clamp(1.44rem, 6.75vw, 1.75rem); }
+      .dialog-head h2 { font-size: clamp(1.44rem, 6.75vw, 1.75rem); }
+      #about p + p { margin-top: .7rem; }
+      #about p:not(.eyebrow) { line-height: 1.54; }
+      .about-contacts { margin-top: .55rem; }
+      .about-contacts .email { min-height: 2.75rem; }
     }
 
     @media (min-width: 901px) and (min-height: 530px) {
@@ -357,9 +367,10 @@
     @media (min-width: 901px) and (min-height: 530px) and (max-height: 620px) {
       .shell { padding-block: .85rem .55rem; }
       main { padding-block: .9rem; }
+      .intro > .email { margin-top: .38rem; }
       .intro > .eyebrow { margin-bottom: .55rem; }
       h1 { font-size: clamp(1.5rem, 2.7vw, 2.55rem); }
-      .topbar p, .intro .eyebrow { font-size: .75rem; }
+      .topbar p, .eyebrow { font-size: .75rem; }
     }
   </style>
   <link rel="stylesheet" href="motion.css">
@@ -448,7 +459,7 @@
 
   <dialog id="about" aria-labelledby="about-title">
     <div class="dialog-head">
-      <div><p class="eyebrow">About FOPEK · Shanghai, since 2018</p><h2 id="about-title">How we work</h2></div>
+      <div><p class="eyebrow">About FOPEK<span class="separator"> · </span><span class="location">Shanghai, since 2018</span></p><h2 id="about-title">How we work</h2></div>
       <form method="dialog"><button class="close" aria-label="Close company introduction">×</button></form>
     </div>
     <p><strong>We make communication straightforward.</strong></p>
