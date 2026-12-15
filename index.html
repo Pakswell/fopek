@@ -9,7 +9,7 @@
   <style>
 @font-face { font-family: Figtree; font-weight: 500 700; font-style: normal; font-display: swap; src: url('assets/figtree-latin.woff2') format('woff2'); }
 @font-face { font-family: Manrope; font-weight: 400 700; font-style: normal; font-display: swap; src: url('assets/manrope-latin.woff2') format('woff2'); }
-@keyframes fopek-paper-open { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
     :root {
       --paper: #faf8f3;
       --ink: #202320;
@@ -196,7 +196,7 @@
     .map-point[data-kind="personal"] { --point: var(--brass); }
     .map-point[data-kind="personal"]::before { background: #fffcf4; border: 1.8px solid var(--brass); box-shadow: none; rotate: 45deg; border-radius: 1px; }
     .map-point.is-current:not([data-kind="partner"])::after { content: ""; position: absolute; width: 20px; height: 20px; top: 50%; left: 50%; translate: -50% -50%; border: 1px solid var(--point); border-radius: 50%; background: transparent; opacity: .65; }
-    .map-point:hover::before { scale: 1.16; }
+    @media (hover:hover) { .map-point:hover::before { scale: 1.16; } }
     .map-point:focus-visible { z-index: 3; outline: 2px solid var(--point); outline-offset: -1px; }
     .map-point[data-kind="partner"].is-current::before { scale: 1.2; }
     @media (forced-colors: active) {
@@ -275,7 +275,7 @@
     h1 { color: var(--ink); }
     h1 span { color: var(--secondary); }
     dialog p { line-height: 1.65; font-weight: 450; }
-    @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: fopek-paper-open .2s ease-out; } }
+
     .document-list { margin: 1.1rem 0 0; padding: 0; list-style: none; }
     .document-list li { padding-block: .6rem; border-top: 1px solid var(--hairline); }
     .document-list small { margin-left: .4rem; font-size: .8rem; color: var(--secondary); }
@@ -322,13 +322,24 @@
     }
     /* FOPEK wide composition: end */
   </style>
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
   <div class="shell">
     <header class="topbar">
       <div class="brand-lockup">
         <img class="logo" src="assets/fopek-logo-trim.png" width="140" height="54" alt="FOPEK">
-        <img class="brand-cn" src="assets/fopek-cn-fold.svg?v=2" width="224" height="122" alt="孚贝" lang="zh-CN">
+        <svg class="brand-cn" lang="zh-CN" xmlns="http://www.w3.org/2000/svg" width="224" height="122" viewBox="0 0 224 122" role="img" aria-labelledby="wordmark-title">
+          <title id="wordmark-title">孚贝</title>
+          <path fill="#244638" fill-rule="evenodd" d="M5 0H208L224 16V117Q224 122 219 122H5Q0 122 0 117V5Q0 0 5 0Z"/>
+          <path class="cut" fill="var(--paper)" d="M208 0H224V16Z"/>
+          <path class="fold" fill="#9BB2A0" d="M208 0L224 16H209.5Q208 16 208 14.5Z"/>
+          <g fill="#fff" transform="translate(15 10)">
+            <path d="M13 10.5 78 3 81 10 14 17.75Z M17 24 25 22 31.5 34 23.5 36Z M40 21.5 48 19.5 53 33 45 35Z M73 17 81 20 71 36 63 36Z"/>
+            <path d="M17 42H78V48.5L54 62.5V69H88V77H54V87Q54 98 42 98H32L30 90H42Q46 90 46 86V77H9V69H46V59.5L63 49H17Z"/>
+            <path transform="translate(101 0)" d="M12 8H82V70H73.5V16H20.5V70H12Z M42.75 29H51.25V49Q51.25 73 37.5 85Q28 93 13 98L9 90Q26 84 34 75Q42.75 65 42.75 49Z M55 68 86 90 80 98 51 75Z"/>
+          </g>
+        </svg>
       </div>
       <p>Packaging supply chain · Since 2018</p>
     </header>
@@ -416,7 +427,7 @@
       <h2 id="collars-title">Pallet collar</h2>
       <form method="dialog"><button class="close" aria-label="Close product details">×</button></form>
     </div>
-    <button type="button" class="photo-entry" data-full="assets/assembled-collars-full.avif" data-title="Pallet collar" aria-label="Enlarge pallet collar photo" aria-haspopup="dialog">
+    <button type="button" class="photo-entry" data-full="assets/assembled-collars-full.avif" data-width="1920" data-height="1080" data-title="Pallet collar" aria-label="Enlarge pallet collar photo" aria-haspopup="dialog">
       <img class="stock-study" src="assets/assembled-collars.webp" width="960" height="540" alt="Two assembled wooden pallet collars on a pallet, with galvanized hinges at the corners.">
       <span class="photo-meta"><span class="view-photo">Enlarge photo</span></span>
     </button>
@@ -428,7 +439,7 @@
       <h2 id="pallets-title">EPAL pallet</h2>
       <form method="dialog"><button class="close" aria-label="Close product details">×</button></form>
     </div>
-    <button type="button" class="photo-entry" data-full="assets/new-epal-full.avif" data-title="EPAL pallet" aria-label="Enlarge new EPAL pallet photo" aria-haspopup="dialog">
+    <button type="button" class="photo-entry" data-full="assets/new-epal-full.avif" data-width="1200" data-height="900" data-title="EPAL pallet" aria-label="Enlarge new EPAL pallet photo" aria-haspopup="dialog">
       <img class="stock-study" src="assets/new-epal.webp" width="960" height="720" alt="Stacks of new wooden pallets with EPAL marks on the corner blocks.">
       <span class="photo-meta"><span class="view-photo">Enlarge photo</span></span>
     </button>
@@ -440,7 +451,7 @@
       <h2 id="used-title">Used EPAL pallet</h2>
       <form method="dialog"><button class="close" aria-label="Close product details">×</button></form>
     </div>
-    <button type="button" class="photo-entry" data-full="assets/used-epal-stock-full.avif" data-title="Used EPAL pallet · Grade A" aria-label="Enlarge Grade A used pallet photo" aria-haspopup="dialog">
+    <button type="button" class="photo-entry" data-full="assets/used-epal-stock-full.avif" data-width="1707" data-height="1280" data-title="Used EPAL pallet · Grade A" aria-label="Enlarge Grade A used pallet photo" aria-haspopup="dialog">
       <img class="stock-study" src="assets/used-epal-stock.webp" width="960" height="540" alt="Rows of Grade A used EPAL pallets in storage.">
       <span class="photo-meta"><span>Shown: Grade A stock</span><span class="view-photo">Enlarge photo</span></span>
     </button>
@@ -488,7 +499,7 @@
     const calloutLine = frameMap.querySelector('.note-leader');
     const nib = calloutLine.querySelector('path');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    let annotated = null, draw = null, reveal = null;
+    let annotated = null, draw = null, reveal = null, leaveTimer;
     function stopDrawing() { draw?.cancel(); reveal?.cancel(); draw = reveal = null; }
     reducedMotion.addEventListener?.('change', stopDrawing);
     let savedCity = 'shanghai', hoverCity = null, focusCity = null, pinned = false;
@@ -515,6 +526,7 @@
         annotated = null; stopDrawing(); return;
       }
       const isNew = annotated !== activeCity;
+      const switching = annotated !== null;
       annotated = activeCity;
       noteRole.textContent = place.dataset.role;
       noteCity.textContent = [place.dataset.city, place.dataset.site].filter(Boolean).join(' · ');
@@ -525,8 +537,8 @@
       if (isNew) {
         stopDrawing();
         if (!reducedMotion.matches && nib.animate) {
-          draw = nib.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:225,easing:'cubic-bezier(.28,.08,.3,1)'});
-          reveal = note.animate([{opacity:0},{opacity:1}],{delay:160,duration:135,fill:'backwards',easing:'ease-out'});
+          draw = nib.animate([{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],{duration:switching ? 105 : 165,easing:'cubic-bezier(.25,.55,.32,1)'});
+          reveal = note.animate([{opacity:switching ? .78 : .42,transform:'translateY(2px)'},{opacity:1,transform:'none'}], {duration:switching ? 100 : 155, easing:'ease-out'});
         }
       }
     }
@@ -563,8 +575,11 @@
     function pick(id) { savedCity = id; hoverCity = focusCity = null; pinned = true; showLocation(); }
     function dismiss() { hoverCity = focusCity = null; pinned = false; showLocation(); }
     function bindHover(el,id) {
-      el.addEventListener('pointerenter',e=>{ if(e.pointerType !== 'touch') { hoverCity=id; showLocation(); } });
-      el.addEventListener('pointerleave',e=>{ if(e.pointerType !== 'touch' && hoverCity === id) { hoverCity=null; showLocation(); } });
+      el.addEventListener('pointerenter',e=>{ if(e.pointerType !== 'touch') { clearTimeout(leaveTimer); hoverCity=id; showLocation(); } });
+      el.addEventListener('pointerleave',e=>{ if(e.pointerType === 'touch' || hoverCity !== id) return;
+        // Allow travel across the small gap between neighbouring markers.
+        clearTimeout(leaveTimer);
+        leaveTimer = setTimeout(()=>{if(hoverCity===id){hoverCity=null;showLocation();}}, reducedMotion.matches ? 0 : 85); });
     }
     const svgNS = 'http://www.w3.org/2000/svg';
     const svgMark = (type, cls) => { const el = document.createElementNS(svgNS,type); el.setAttribute('class',cls); leaders.append(el); return el; };
@@ -617,63 +632,7 @@
     document.addEventListener('pointerdown',e=>{if(!note.hidden && !e.target.closest('.map-point,.geo-hit')) dismiss();});
     showLocation();
 
-    /* photo-controls:start */
-    {
-      const owner = frameMap.closest('#fopek-chat-preview') || document;
-      const viewer = owner.querySelector('.photo-viewer');
-      const frame = viewer.querySelector('.viewer-frame');
-      const full = frame.querySelector('img');
-      const zoom = viewer.querySelector('[data-zoom]');
-      let from;
-      function setZoom(on) {
-        frame.classList.toggle('is-zoomed', on);
-        zoom.setAttribute('aria-pressed', String(on));
-        zoom.textContent = on ? 'Fit photo' : 'Zoom in';
-        frame.scrollTo((frame.scrollWidth - frame.clientWidth) / 2, (frame.scrollHeight - frame.clientHeight) / 2);
-      }
-      for (const entry of owner.querySelectorAll('.photo-entry')) {
-        entry.addEventListener('click', () => {
-          from = entry;
-          const thumb = entry.querySelector('img');
-          full.alt = thumb.alt;
-          viewer.querySelector('h2').textContent = entry.dataset.title;
-          zoom.disabled = true;
-          setZoom(false);
-          full.src = entry.dataset.full || thumb.currentSrc;
-          viewer.showModal();
-        });
-      }
-      full.addEventListener('load', () => {
-        full.style.setProperty('--pixel-width', full.naturalWidth + 'px');
-        zoom.disabled = false;
-      });
-      full.addEventListener('error', () => {
-        if (!viewer.open) return;
-        const thumb = from?.querySelector('img');
-        if (thumb && full.src !== thumb.currentSrc) full.src = thumb.currentSrc;
-      });
-      zoom.addEventListener('click', () => setZoom(!frame.classList.contains('is-zoomed')));
-      viewer.querySelector('[data-dismiss]').addEventListener('click', () => viewer.close());
-      viewer.addEventListener('click', e => {
-        if (e.target !== viewer) return;
-        const r = viewer.getBoundingClientRect();
-        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
-      });
-      viewer.addEventListener('close', () => { setZoom(false); full.removeAttribute('src'); from?.focus({preventScroll:true}); });
-    }
-    /* photo-controls:end */
-
-    for (const trigger of document.querySelectorAll('[data-dialog]')) {
-      const dialog = document.getElementById(trigger.dataset.dialog);
-      trigger.addEventListener('click', () => dialog.showModal());
-      dialog.addEventListener('close', () => trigger.focus());
-      dialog.addEventListener('click', event => {
-        if (event.target !== dialog) return;
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right ||
-            event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      });
-    }
   </script>
+  <script src="motion.js"></script>
 </body>
 </html>

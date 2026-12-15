@@ -1,0 +1,32 @@
+/* The mark is the original artwork. Only its small folded corner responds. */
+.brand-cn { aspect-ratio:224/122; }
+.brand-cn .fold { transform-origin:224px 0px; transition:transform 310ms var(--ease), fill 230ms; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .brand-lockup:hover .fold { transform:scale(1.35); fill:#c1d1bb; }
+  .brand-lockup:hover .cut { transform:scale(1.35); }
+}
+.brand-cn .cut { transform-origin:224px 0px; transition:transform 310ms var(--ease); }
+.product { transition:color .15s; }
+.product:hover { padding-inline:0 .35rem; }
+.product .plus { transition:transform .18s var(--ease); }
+.product:is(:active,:focus-visible) .plus { transform:scale(.88); }
+.product:active, .viewer-bar button:active, .close:active { background:#215c420b; }
+.map-point::before { transition:scale .16s var(--ease); }
+.map-point.is-current::before { scale:1.15; }
+.map-point::after { content:""; position:absolute; left:50%; top:50%; translate:-50% -50%; width:20px; height:20px; border-radius:50%; border:1px solid var(--point); opacity:0; scale:.82; transition:opacity .13s,scale .18s var(--ease); }
+.map-point.is-current::after { scale:1; }
+.map-point[data-kind="partner"]::after { content:none; }
+.map-point[data-kind="personal"].is-current::after { background:#b580380c; }
+dialog { overscroll-behavior:contain; }
+dialog::backdrop { opacity:0; transition:opacity 170ms ease-out; }
+dialog.lit::backdrop { opacity:1; }
+@starting-style { dialog.lit::backdrop { opacity:0; } }
+.viewer-frame:not(.is-zoomed) { touch-action:pan-x pinch-zoom; }
+.viewer-frame:not(.is-zoomed) img {
+  width:min(100%,var(--native),calc(76dvh * var(--ratio)),calc(900px * var(--ratio)));
+  aspect-ratio:var(--ratio); object-fit:cover;
+}
+.viewer-frame img { -webkit-user-drag:none; user-select:none; }
+@media (prefers-reduced-motion:reduce) {
+  dialog::backdrop { transition:none; }
+}
