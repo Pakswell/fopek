@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FOPEK | Wooden Packaging Supply</title>
-  <meta name="description" content="FOPEK packaging supply chain. Pallet collar production and new and used EPAL pallet supply. Based in Shanghai, operating since 2018.">
+  <meta name="description" content="Based in Shanghai since 2018, FOPEK supplies wooden pallet collars and new and used EPAL pallets through a network of production sites and warehouses across China.">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <style>
 @font-face { font-family: Figtree; font-weight: 500 700; font-style: normal; font-display: swap; src: url('assets/figtree-latin.woff2') format('woff2'); }
@@ -237,6 +237,13 @@
     .footer__office { display:grid; grid-template-columns:auto auto; align-items:start; gap:0 1.5rem; min-width:0; }
     .footer address { margin-block:.4rem; font-style:normal; }
     .footer address strong { display: block; color: var(--ink); font-weight: 600; font-size: .92rem; line-height: 1.45; margin-bottom: .12rem; }
+    .footer address { text-wrap: pretty; }
+    .footer address span { white-space: nowrap; }
+    .footer address[lang="en"] strong span { display: inline-block; }
+    .footer address[lang="zh-CN"] > span { display: inline-block; white-space: normal; }
+    @media (max-width: 420px) {
+      .footer address[lang="en"] strong span, .footer address[lang="en"] > span:last-child { display: block; }
+    }
     .footer address[lang="zh-CN"] { font-family:"PingFang SC","Microsoft YaHei",sans-serif; }
     .footer address[lang="zh-CN"] strong { font-size:.88rem; }
     .footer__utilities { display:flex; gap:1rem; align-items:center; flex:none; }
@@ -279,8 +286,15 @@
     dialog p { line-height: 1.65; font-weight: 450; }
 
     .document-list { margin: 1.1rem 0 0; padding: 0; list-style: none; }
-    .document-list li { padding-block: .6rem; border-top: 1px solid var(--hairline); }
-    .document-list small { margin-left: .4rem; font-size: .8rem; color: var(--secondary); }
+    .document-list li { padding-block: .6rem; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .08rem .65rem; }
+    .document-list small { font-size: .8rem; color: var(--secondary); }
+    button:where(:not(#about *, [data-dialog="about"])) { -webkit-tap-highlight-color: transparent; }
+    .viewer-bar button:active, :where(dialog:not(#about)) .close:active, #documentation .email:active, .footer__link:active { color: var(--deep); background-color: #215c420b; }
+    dialog:where(:not(#about)) :is(h2, p) { text-wrap: pretty; }
+    @media (max-width: 470px) {
+      .document-list small { flex-basis: 100%; }
+      :where(dialog:not(#about)) .dialog-head h2 { font-size: clamp(1.44rem, 6.75vw, 1.75rem); }
+    }
 
     @media (min-width: 901px) and (min-height: 530px) {
       .shell { height: 100vh; height: 100dvh; }
@@ -323,6 +337,30 @@
       .logo { height: clamp(2.75rem, 2.8vw, 3.75rem); }
     }
     /* FOPEK wide composition: end */
+    @media (max-width: 900px) {
+      .material-study { max-width: none; }
+      .material-study img { max-height: 12rem; }
+      .footer__office { width: 100%; }
+      .footer address[lang="en"] span { display: inline-block; }
+    }
+    @media (min-width: 901px) and (max-width: 1279px) {
+      .material-study, .products { max-width: none; }
+    }
+    @media (min-width: 901px) and (min-height: 530px) {
+      main { grid-template-rows: minmax(0, 1fr); }
+      .intro { display: flex; flex-direction: column; min-height: 0; max-height: 100%; align-items: flex-start; }
+      .intro > :is(.products, .material-study) { width: 100%; }
+      .intro > :not(.material-study) { flex-shrink: 0; }
+      .material-study { min-height: 0; overflow: hidden; }
+      .material-study img { max-height: 100%; }
+    }
+    @media (min-width: 901px) and (min-height: 530px) and (max-height: 620px) {
+      .shell { padding-block: .85rem .55rem; }
+      main { padding-block: .9rem; }
+      .intro > .eyebrow { margin-bottom: .55rem; }
+      h1 { font-size: clamp(1.5rem, 2.7vw, 2.55rem); }
+      .topbar p, .intro .eyebrow { font-size: .75rem; }
+    }
   </style>
   <link rel="stylesheet" href="motion.css">
 </head>
@@ -398,8 +436,8 @@
 
     <footer class="footer" id="office">
       <div class="footer__office">
-        <address lang="en"><strong>FOPEK Supply Chain Management (Shanghai) Co., Ltd.</strong>Tower A Suite 1001 · No. 18 Lane Gushan N. Rd, Shanghai 200135</address>
-        <address lang="zh-CN"><strong>孚贝供应链管理（上海）有限公司</strong>上海市浦东新区崮山北路18弄中企未来世纪大厦A座1001室</address>
+        <address lang="en"><strong>FOPEK Supply Chain Management <span>(Shanghai) Co., Ltd.</span></strong>Suite 1001, Tower A, Lane 18, <span>Gushan N. Rd,</span> <span>Shanghai 200135, China</span></address>
+        <address lang="zh-CN"><strong>孚贝供应链管理（上海）有限公司</strong>上海市浦东新区崮山北路18弄<wbr><span>中企未来世纪大厦A座1001室</span></address>
       </div>
       <div class="footer__utilities">
         <button class="footer__link" type="button" data-dialog="documentation" aria-haspopup="dialog">Standards &amp; documentation</button>
@@ -433,7 +471,7 @@
       <img class="stock-study" src="assets/assembled-collars.webp" width="960" height="540" alt="Two assembled wooden pallet collars on a pallet, with galvanized hinges at the corners.">
       <span class="photo-meta"><span class="view-photo">Enlarge photo</span></span>
     </button>
-    <p>Our investment in pallet collar production helps keep quality consistent from batch to batch. We supply collars heat-treated to ISPM 15 for export. For the EU market, we provide product documentation to support your PPWR compliance checks.</p>
+    <p>Continued investment in pallet collar production helps us maintain consistent quality across batches. We supply collars heat-treated to ISPM 15 for export, with supporting documents for PPWR checks on EU shipments.</p>
   </dialog>
 
   <dialog id="pallets" aria-labelledby="pallets-title">
@@ -445,7 +483,7 @@
       <img class="stock-study" src="assets/new-epal.webp" width="960" height="720" alt="Stacks of new wooden pallets with EPAL marks on the corner blocks.">
       <span class="photo-meta"><span class="view-photo">Enlarge photo</span></span>
     </button>
-    <p>Our EPAL pallets come from EPAL-licensed manufacturers. FOPEK manages each order from confirmation to delivery.</p>
+    <p>Our new EPAL pallets come from EPAL-licensed manufacturers. FOPEK manages each order from confirmation to delivery.</p>
   </dialog>
 
   <dialog id="used" aria-labelledby="used-title">
@@ -457,7 +495,7 @@
       <img class="stock-study" src="assets/used-epal-stock.webp" width="960" height="540" alt="Rows of Grade A used EPAL pallets in storage.">
       <span class="photo-meta"><span>Shown: Grade A stock</span><span class="view-photo">Enlarge photo</span></span>
     </button>
-    <p>We supply used EPAL pallets in Grades A, B and C. Every warehouse and production site in our China network keeps reserve stock.</p>
+    <p>We supply used EPAL pallets in Grades A, B and C. All FOPEK warehouses and production sites in China hold safety stock.</p>
   </dialog>
 
   <dialog class="photo-viewer" aria-labelledby="viewer-heading">
@@ -480,14 +518,14 @@
       <h2 id="documentation-title">Standards &amp; documentation</h2>
       <form method="dialog"><button class="close" aria-label="Close documentation">×</button></form>
     </div>
-    <p>Available documents vary by product, supplying facility and destination.</p>
+    <p>Available documents depend on the product, production site and destination.</p>
     <ul class="document-list">
-      <li>FSC certificate <small>FSC-C231921</small></li>
+      <li>FSC certificate <small>Licence code: FSC-C231921</small></li>
       <li>SGS test reports</li>
-      <li>ISPM 15 facility</li>
-      <li>PPWR documentation <small>EU 2025/40</small></li>
+      <li>ISPM 15 treatment facility</li>
+      <li>PPWR documentation <small>Regulation (EU) 2025/40</small></li>
     </ul>
-    <a class="email" href="mailto:bobby.chang@fopek.com?subject=Packaging%20documentation%20enquiry">Request documentation</a>
+    <a class="email" href="mailto:bobby.chang@fopek.com?subject=Packaging%20documentation%20enquiry">Request documents</a>
   </dialog>
 
   <script>
