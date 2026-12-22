@@ -2,39 +2,172 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FOPEK | Website maintenance</title>
-  <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <style>
-    @font-face {
-      font-family: Figtree;
-      src: url('/assets/figtree-latin.woff2') format('woff2');
-      font-weight: 500 700;
-      font-display: swap;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 2rem 1.5rem;
-      background: #f8f7f2;
-      color: #203a31;
-      font: 500 1rem/1.5 Figtree, Arial, sans-serif;
-      text-align: center;
-    }
-    img { display: block; margin: 0 auto 2.5rem; width: 7rem; height: auto; }
-    h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); line-height: 1.15; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
-    p { margin: .85rem 0 0; color: #56655d; }
-  </style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FOPEK | Manufacturing in China, managed for Europe</title>
+  <meta name="description" content="FOPEK manages production, quality and export documentation in China for European companies. Based in Shanghai since 2018, with three production and warehousing sites.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FOPEK">
+  <meta property="og:url" content="https://fopek.com/">
+  <meta property="og:title" content="FOPEK | Manufacturing in China, managed for Europe">
+  <meta property="og:description" content="FOPEK manages production, quality and export documentation in China for European companies. Based in Shanghai since 2018, with three production and warehousing sites.">
+  <meta property="og:image" content="https://fopek.com/assets/works.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FOPEK | Manufacturing in China, managed for Europe">
+  <meta name="twitter:description" content="FOPEK manages production, quality and export documentation in China for European companies. Based in Shanghai since 2018, with three production and warehousing sites.">
+  <meta name="twitter:image" content="https://fopek.com/assets/works.webp">
+  <meta name="theme-color" content="#172431">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/baskervville-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/baskervville-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
 </head>
 <body>
-  <main>
-    <img src="/assets/fopek-logo-trim.png" alt="FOPEK" width="140" height="54">
-    <h1>We’re updating our website.</h1>
-    <p>Please check back soon.</p>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header id="mast">
+    <div class="wrap head">
+      <a href="#home" class="brand" aria-label="FOPEK, home">
+        <span><img src="assets/fopek-logo-trim.png" width="1053" height="409" alt="FOPEK"></span>
+      </a>
+      <button class="menu" type="button" aria-controls="links" aria-expanded="false">Menu<i></i></button>
+      <nav id="links" aria-label="Main">
+        <a href="#company">Company</a>
+        <a href="#approach">Our approach</a>
+        <a href="#sustainability">Sustainability</a>
+        <a href="#perspective">Perspective</a>
+        <a class="contact-link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home" aria-labelledby="headline">
+      <img class="scene" src="assets/works.webp" fetchpriority="high" width="1672" height="941" alt="">
+      <div class="wrap opening">
+        <div class="kicker"><i></i>Shanghai <span>·</span> Est. 2018</div>
+        <h1 id="headline">Manufacturing in China, <em>managed for Europe.</em></h1>
+        <p>From Shanghai, FOPEK manages production, quality and export documentation for European companies. We also invest in the manufacturing lines themselves.</p>
+        <button class="read" type="button" data-open="principles" aria-haspopup="dialog">How we work<span aria-hidden="true"></span></button>
+      </div>
+      <svg class="traces" aria-hidden="true" viewBox="0 0 850 340" preserveAspectRatio="none" fill="none"></svg>
+    </section>
+    <section class="paper" id="company" aria-labelledby="company-h">
+      <div class="wrap company-layout">
+        <div class="kicker"><i></i>Company</div>
+        <div class="statement">
+          <h2 id="company-h">A long-term stake in Chinese manufacturing.</h2>
+          <div class="company-text">
+            <p>We invest where it shows in the finished goods. We upgrade existing lines and automate the steps where small variations can affect quality.</p>
+            <p>Our European customers’ specifications set the priorities. The aim is simple: the next production run should match the last, even as volumes grow.</p>
+          </div>
+          <p class="boundary">We work in the background. Our customers’ products, brands and markets remain their own.</p>
+          <button class="read" type="button" data-open="principles" aria-haspopup="dialog">How we work<span aria-hidden="true"></span></button>
+        </div>
+        <ul class="facts" aria-label="FOPEK at a glance">
+          <li>Managed from Shanghai <span>since 2018</span></li>
+          <li>3 Production &amp; <span>Warehousing Sites in China</span></li>
+          <li>Industrial and consumer goods <span>for Europe</span></li>
+          <li>FSC certified <span class="dot">· </span><span>FSC-C231921</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="approach" aria-labelledby="approach-h">
+      <img class="scene" src="assets/passage.webp" loading="lazy" decoding="async" alt="" width="1817" height="866">
+      <div class="wrap overseas">
+        <div class="kicker"><i></i>Our approach</div>
+        <h2 id="approach-h">European requirements, settled before production.</h2>
+        <p>How goods will be received, stored and used in Europe shapes decisions on the factory floor in China.</p>
+        <p>Before production begins, our Shanghai team translates customer specifications and applicable EU requirements into material choices, quality checks and export documentation.</p>
+      </div>
+      <svg aria-hidden="true" class="crossing" viewBox="0 0 800 230" preserveAspectRatio="none" fill="none">
+        <path d="M-4 231 C312 234 338 57 580 57 S778 124 850 118" pathLength="1"/>
+        <path d="M-4 231 C312 234 338 57 580 57 S778 124 850 118" pathLength="1"/>
+      </svg>
+    </section>
+    <section id="sustainability" class="paper" aria-labelledby="sustain-h">
+      <div class="wrap sustain">
+        <figure class="material"><img loading="lazy" decoding="async" src="assets/resin.webp" width="1122" height="1402" alt="A close view of translucent recycled polymer granules."></figure>
+        <div class="topics">
+          <div class="kicker"><i></i>Sustainability</div>
+          <h2 id="sustain-h">A longer life <br>for materials.</h2>
+          <p>We look at where a material comes from, how long it stays in use and whether it can be recycled afterwards.</p>
+          <div class="list">
+            <details name="matter" open>
+              <summary>Responsible sourcing</summary>
+              <p>FOPEK holds FSC certification (FSC-C231921). We confirm which materials are covered for an order and provide the supporting sourcing records.</p>
+            </details>
+            <details name="matter">
+              <summary>Reuse and carbon</summary>
+              <p>Reuse saves carbon only if the return journey works. We look at how compactly empties travel, how far they go and whether they can be repaired locally.</p>
+            </details>
+            <details name="matter">
+              <summary>European requirements</summary>
+              <p>For packaging, we align with the EU Packaging and Packaging Waste Regulation (PPWR) on material specifications, reuse and supporting records. Where the EU Deforestation Regulation (EUDR) applies, we work with customers to supply the origin information they require.</p>
+            </details>
+            <details name="matter">
+              <summary>Future materials</summary>
+              <p>We are assessing plastics recovered from marine environments. They must be traceable, durable in repeated use and recyclable again.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="perspective" aria-labelledby="perspective-h">
+      <div class="wrap note">
+        <svg viewBox="0 0 500 420" class="loops" aria-hidden="true" fill="none"></svg>
+        <div>
+          <div class="kicker"><i></i>Our perspective</div>
+          <h2 id="perspective-h">The <em>return</em> journey.</h2>
+          <p>Reusable packaging is only as useful as the system that brings it back.</p>
+          <button class="read" type="button" data-open="return-note" aria-haspopup="dialog">Read the note<span aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer id="contact" aria-labelledby="office">
+    <div class="wrap">
+      <div class="foot-intro">
+        <div>
+          <h2 id="office">Shanghai office</h2>
+          <p>Tell us what you need made, the volumes you expect and the market it is for. We will tell you whether we are the right partner.</p>
+        </div>
+        <div class="contacts">
+          <a href="mailto:bobby.chang@fopek.com">bobby.chang@fopek.com</a>
+          <a href="tel:+8618017858456">+86 180 1785 8456</a>
+        </div>
+      </div>
+      <div class="addresses">
+        <address><strong>FOPEK Supply Chain Management (Shanghai) Co., Ltd.</strong>Suite 1001, Tower A, Lane 18, Gushan N. Rd,<br>Pudong New Area, Shanghai 200135, China</address>
+        <address lang="zh-CN"><strong>孚贝供应链管理（上海）有限公司</strong>上海市浦东新区崮山北路18弄<br>中企未来世纪大厦A座1001室</address>
+        <a class="back" href="#home">Back to top</a>
+      </div>
+      <div class="copyright"><span>© 2026 FOPEK</span></div>
+    </div>
+  </footer>
+  <dialog id="principles" aria-labelledby="how-title">
+    <article>
+      <div class="dialog-head"><div class="kicker">About FOPEK</div><form method="dialog"><button aria-label="Close" autofocus></button></form></div>
+      <h2 id="how-title">How we work</h2>
+      <ol class="steps">
+        <li><h3>Agree the specification.</h3><p>We settle materials, tolerances, packaging and EU requirements before production is scheduled.</p></li>
+        <li><h3>Prepare production.</h3><p>We choose the right site and line, and upgrade equipment where the specification calls for it.</p></li>
+        <li><h3>Check and document.</h3><p>Quality checks and export documents follow the agreed specification.</p></li>
+        <li><h3>Stay responsible after delivery.</h3><p>If something is not right, we see it through to resolution.</p></li>
+      </ol>
+    </article>
+  </dialog>
+  <dialog id="return-note" aria-labelledby="note-title">
+    <article>
+      <div class="dialog-head"><div class="kicker">FOPEK · Perspective</div><form method="dialog"><button aria-label="Close" autofocus></button></form></div>
+      <h2 id="note-title">The return journey</h2>
+      <p><strong>The most revealing place to study reusable packaging is the receiving dock, just after the goods have been unloaded.</strong></p>
+      <p>Does someone collect the empty packaging? Is there space to store it? Can it travel back on a truck that would be returning anyway?</p>
+      <p>Two companies can buy the same reusable packaging and get very different results. What differs is how many trips it makes, what each trip costs and the emissions involved.</p>
+      <p>That is why we start with a question for the receiving team: <em>what happens to the packaging tomorrow morning?</em></p>
+    </article>
+  </dialog>
 </body>
 </html>
