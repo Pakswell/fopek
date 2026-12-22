@@ -23,7 +23,8 @@ function track(){
   const offset = mast.offsetHeight + 32;
   mast.classList.toggle('solid',scrollY > 50);
   const bottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-  const active = bottom ? links.length-1 : sections.reduce((a,s,i)=>s.getBoundingClientRect().top<=offset?i:a,-1);
+  const contact = sections.at(-1).getBoundingClientRect().top <= innerHeight * .6;
+  const active = bottom || contact ? links.length-1 : sections.reduce((a,s,i)=>s.getBoundingClientRect().top<=offset?i:a,-1);
   links.forEach((a,i)=>{
     if(i===active) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');
@@ -51,14 +52,14 @@ function stroke(svg, d, opacity, delay){
   svg.appendChild(p);
 }
 const thread = document.querySelector('.traces');
-for(let i=0;i<10;i++){
+for(let i=0;i<6;i++){
   const curve='M '+(22+i*31)+' 352 C '+(317+i*12)+' '+(296+i*11)+' '+(265+i*37)+' '+(93+i*18)+' '+(553+i*26)+' '+(128+i*13)+' S '+(825+i*24)+' '+(14+i*13)+' 962 '+(-12+i*10);
-  stroke(thread, curve, i === 0 ? .92 : .57 - i * .047, i * .085);
+  stroke(thread, curve, i === 0 ? .92 : .5 - i * .06, i * .085);
 }
 const rings = document.querySelector('.loops');
-for(let i=0;i<30;i++){
-  const theta = -.34 + i * .053;
-  const rx = 210-i*1.62, ry=110+i*1.65;
+for(let i=0;i<20;i++){
+  const theta = -.34 + i * .08;
+  const rx = 210-i*2.43, ry=110+i*2.48;
   let d='';
   for(let j=0;j<=200;j++){
     const a=j*Math.PI/100;
